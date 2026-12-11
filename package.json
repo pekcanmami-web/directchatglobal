@@ -1,0 +1,19 @@
+{
+  "name": "directchatglobal",
+  "version": "1.0.0",
+  "description": "DirectChat Global - kayıt etmeden WhatsApp, Messenger ve Instagram mesaj linki üreten müşteri yönetimi aracı (Capacitor Android)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Muhammet Pekcan",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/cli": "^8.3.0",
+    "@capacitor/core": "^8.3.0",
+    "@capacitor/keyboard": "^8.0.2"
+  }
+}

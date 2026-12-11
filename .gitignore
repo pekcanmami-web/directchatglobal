@@ -1,0 +1,41 @@
+# Bağımlılıklar
+node_modules/
+
+# IDE / editör
+.idea/
+.vscode/
+*.iml
+
+# Android derleme çıktıları
+.gradle/
+build/
+*.apk
+*.aab
+*.aar
+*.dex
+*.class
+
+# Makineye özel dosyalar (kullanıcı adı, SDK yolu vb. içerir)
+local.properties
+
+# İmzalama anahtarları - ASLA yükleme
+*.jks
+*.keystore
+keystore.properties
+
+# Gizli bilgiler
+.env
+.env.*
+google-services.json
+
+# Capacitor'ün `npx cap sync` ile ürettiği dosyalar (kaynak: www/)
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+android/capacitor-cordova-android-plugins/
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+*.log

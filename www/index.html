@@ -1,0 +1,4613 @@
+
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DirectChat Global</title>
+
+  <meta name="theme-color" content="#0d2f3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="store_icon.png" />
+  <link rel="apple-touch-icon" href="store_icon.png" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --app-vh: 100dvh;
+    }
+
+    html, body {
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(77,163,255,0.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(0,180,216,0.10), transparent 24%),
+        linear-gradient(135deg, #081c24, #0d2f3b 45%, #123847);
+      color: white;
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      position: relative;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+
+    .topbar {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: #4da3ff;
+      font-size: 28px;
+    }
+
+    .brand p {
+      margin: 6px 0 0 0;
+      color: #d6e7ff;
+      font-size: 14px;
+    }
+
+    .brand-sub-2 {
+      max-width: 760px;
+      color: #bfe1ff !important;
+      line-height: 1.45;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .selected-lang-flag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.selected-lang-flag .lang-flag-img {
+  width: 24px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  display: block;
+}
+    .lang-switcher {
+      min-width: 180px;
+    }
+
+    .lang-switcher label {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 14px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+      border-radius: 24px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .section-title {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+    }
+
+    .sub {
+      color: #c1dce1;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn,
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 14px;
+    }
+
+    .tab-btn {
+      background: rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    .tab-btn.active {
+      background: #4da3ff;
+      color: #071a33;
+    }
+
+    button.primary {
+      background: #4da3ff;
+      color: #071a33;
+    }
+
+    button.secondary {
+      background: #16b4c8;
+      color: white;
+    }
+
+    button.dark {
+      background: rgba(255,255,255,0.14);
+      color: white;
+    }
+
+    button.warn {
+      background: #ff9800;
+      color: white;
+    }
+
+    button.danger {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    button.premium {
+      background: linear-gradient(135deg, #ffd166, #ffb703);
+      color: #2f1d00;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #dbe9ff;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: none;
+      outline: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 15px;
+      background: rgba(255,255,255,0.14);
+      color: white;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #ffffff 50%),
+        linear-gradient(135deg, #ffffff 50%, transparent 50%);
+      background-position:
+        calc(100% - 22px) calc(50% - 3px),
+        calc(100% - 14px) calc(50% - 3px);
+      background-size: 8px 8px, 8px 8px;
+      background-repeat: no-repeat;
+      padding-right: 42px;
+    }
+
+    select option {
+      color: #111;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+
+    input[readonly] {
+      opacity: 0.86;
+      cursor: default;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #d6e0e3;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .status-line {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.09);
+      color: #edf5ff;
+      min-height: 48px;
+      word-break: break-word;
+      white-space: pre-line;
+    }
+
+    .status-link {
+      color: #9fd0ff;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .split-line {
+      height: 1px;
+      background: rgba(255,255,255,0.10);
+      margin: 16px 0;
+    }
+
+    .mini-card,
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .mini-card {
+      margin-bottom: 12px;
+    }
+
+    .list {
+      max-height: 420px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .card {
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: #c2d9de;
+      font-size: 13px;
+    }
+
+    .small {
+      color: #d6eaef;
+      font-size: 12px;
+    }
+
+    .big-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: #4da3ff;
+      margin: 4px 0;
+    }
+
+    .right-title {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .contact-box {
+      background: rgba(77,163,255,0.12);
+      border: 1px solid rgba(77,163,255,0.18);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .contact-box strong {
+      color: #9fd0ff;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.07);
+      color: #dcecef;
+      font-size: 13px;
+    }
+
+    .sticky {
+      position: sticky;
+      top: 12px;
+    }
+
+    @supports (height: 100dvh) {
+      :root {
+        --app-vh: 100dvh;
+      }
+
+      body,
+      .app {
+        min-height: 100dvh;
+      }
+    }
+
+    .empty {
+      color: #c2d9de;
+      font-size: 14px;
+      padding: 8px 2px;
+    }
+
+    .qr-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 12px;
+      min-height: 120px;
+      text-align: center;
+    }
+
+    .qr-box img {
+      max-width: 230px;
+      width: 100%;
+      border-radius: 16px;
+      background: white;
+      padding: 10px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .inline-template-box {
+      min-width: 260px;
+      flex: 1;
+      max-width: 360px;
+    }
+    .tool-status-card {
+      background: linear-gradient(135deg, rgba(77,163,255,0.16), rgba(22,180,200,0.10));
+      border: 1px solid rgba(77,163,255,0.22);
+    }
+
+
+    .platform-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0,0,0,0.55);
+      z-index: 9998;
+    }
+
+    .platform-modal.show {
+      display: flex;
+    }
+
+    .platform-modal-box {
+      width: min(420px, 94vw);
+      border-radius: 24px;
+      padding: 16px;
+      background: linear-gradient(135deg, #0d2f3b, #123847);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 16px 46px rgba(0,0,0,0.45);
+    }
+
+    .platform-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .platform-close {
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .platform-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .guide-card details {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .guide-card summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: #9fd0ff;
+      list-style: none;
+    }
+
+    .guide-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide-list {
+      margin: 10px 0 0 0;
+      padding-left: 18px;
+      color: #d6eaef;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .premium-card {
+      background: linear-gradient(135deg, rgba(255,209,102,0.18), rgba(255,183,3,0.12));
+      border: 1px solid rgba(255,209,102,0.25);
+    }
+
+    .premium-badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255,255,255,0.12);
+      color: #fff6cc;
+      margin-bottom: 10px;
+    }
+
+    .premium-badge.active {
+      background: rgba(77,163,255,0.18);
+      color: #9fd0ff;
+    }
+
+    .locked-note {
+      color: #ffe3a2;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    /* Splash Screen */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(77,163,255,0.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(0,180,216,0.12), transparent 24%),
+        linear-gradient(135deg, #081c24, #0d2f3b 45%, #123847);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-content {
+      text-align: center;
+      padding: 28px 22px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.32);
+      animation: fadeInScale 1.1s ease;
+      min-width: 280px;
+      max-width: 90%;
+    }
+
+
+    .splash-logo-img {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 0;
+}
+    
+       .splash-content h1 {
+      margin: 0;
+      color: #4da3ff;
+      font-size: 28px;
+    }
+
+    .splash-content p {
+      margin: 8px 0 0 0;
+      color: #d6e7ff;
+      font-size: 14px;
+    }
+
+    .splash-loader {
+      width: 180px;
+      height: 8px;
+      margin: 18px auto 0;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.10);
+      position: relative;
+    }
+
+    .splash-loader::before {
+      content: "";
+      position: absolute;
+      left: -45%;
+      top: 0;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4da3ff, #8ec5ff);
+      animation: loadingMove 1.2s infinite ease-in-out;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes loadingMove {
+      0% {
+        left: -45%;
+      }
+      100% {
+        left: 100%;
+      }
+    }
+
+    @media (max-width: 980px) {
+      html, body {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+      }
+
+      body {
+        min-height: 100dvh !important;
+      }
+
+      .app,
+      .layout,
+      .panel,
+      .tab-content,
+      .mini-card,
+      .card {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
+
+      .list {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+
+      .sticky {
+        position: static !important;
+        top: auto !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .inline-template-box {
+        min-width: 100%;
+        max-width: 100%;
+      }
+
+      .splash-logo-img {
+        width: 170px;
+        height: 170px;
+        border-radius: 24px;
+      }
+
+      .splash-content {
+        min-width: auto;
+        width: 92%;
+        padding: 24px 18px;
+      }
+
+      .splash-content h1 {
+        font-size: 24px;
+      }
+
+      .splash-loader {
+        width: 150px;
+      }
+    }
+
+    input,
+    textarea,
+    select,
+    button {
+      touch-action: manipulation;
+    }
+
+
+    /* ===== ADMOB TEST REKLAM ALANI - SADECE TEST ===== */
+    .admob-test-banner {
+      display: none !important;
+      position: fixed;
+      left: 50%;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      width: min(728px, calc(100% - 24px));
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.96);
+      color: #123847;
+      border: 1px solid rgba(77,163,255,0.30);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      z-index: 9997;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .admob-test-banner span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #4da3ff;
+      color: #071a33;
+      font-size: 12px;
+    }
+
+    .admob-test-banner small {
+      color: #335b6a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 700px) {
+      .admob-test-banner {
+        min-height: 50px;
+        font-size: 12px;
+        border-radius: 16px;
+      }
+    }
+
+
+    /* ===== ANDROID WEBVIEW KLAVYE / BOŞ ALAN DÜZELTME ===== */
+    html, body, .app {
+      min-height: var(--app-vh, 100dvh) !important;
+    }
+
+    body.keyboard-open {
+      min-height: var(--app-vh, 100dvh) !important;
+      padding-bottom: 0 !important;
+    }
+
+    body.keyboard-open .admob-test-banner {
+      display: none !important;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      scroll-margin-bottom: 180px;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div id="splashScreen">
+    <div class="splash-content">
+      <img src="splash_logo.png" alt="DirectChat Global" class="splash-logo-img">
+      <h1 data-i18n="appName">DirectChat Global</h1>
+      <p data-i18n="splashSubtitle">Profesyonel müşteri yönetimi</p>
+      <div class="splash-loader"></div>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <h1 data-i18n="topTitle">DirectChat Global</h1>
+          <p data-i18n="topSubtitle">Tek panelden müşterine 4 farklı iletişim yoluyla ulaş.</p>
+          <p data-i18n="topSubtitle2" class="brand-sub-2">Mesajını bir kez hazırla, gönder butonuna bas, müşterine en uygun kanaldan hızlıca ulaş. Daha az uğraş, daha hızlı dönüş.</p>
+        </div>
+
+        <div class="lang-switcher">
+          <div id="selectedLangFlag" class="selected-lang-flag"></div>
+          <select id="languageSelect" onchange="changeLanguage(this.value)">
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="zh">中文</option>
+            <option value="ko">한국어</option>
+            <option value="ar">العربية</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab('mesajlar', this)" data-i18n="tabMessages">Mesajlar</button>
+          <button class="tab-btn" onclick="openTab('numaralar', this)" data-i18n="tabNumbers">Numaralar</button>
+          <button class="tab-btn" onclick="openTab('musteriler', this)" data-i18n="tabCustomers">Müşteriler</button>
+          <button class="tab-btn" onclick="openTab('geriBildirim', this)" data-i18n="tabFeedback">Geri Bildirim</button>
+        </div>
+
+        <div id="mesajlar" class="tab-content active">
+          <div class="title-row">
+            <div>
+              <h2 class="section-title" style="margin-bottom:6px;" data-i18n="senderTitle">Mesaj Başlatıcı</h2>
+              <div class="sub" style="margin-bottom:0;" data-i18n="senderSub">Mesajını yaz, gönder tuşuna bas ve müşterine en uygun kanaldan anında ulaş.</div>
+            </div>
+            <div class="inline-template-box">
+              <label id="templateLabel" for="templateSelect" data-i18n="templateSelectLabel">✔ Hazır Mesaj Şablonu</label>
+              <select id="templateSelect" onchange="applySelectedTemplate()"></select>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label data-i18n="contactTargetLabel">Telefon / Kullanıcı Adı / Profil Linki</label>
+              <input type="text" id="phone" placeholder="Numara, @kullanıcı adı veya profil linki" data-placeholder-key="contactTargetPlaceholder">
+            </div>
+            <div class="field">
+              <label data-i18n="customerNameLabel">Müşteri Adı</label>
+              <input type="text" id="customerName" placeholder="Örn: Ahmet Yılmaz" data-placeholder-key="customerNamePlaceholder">
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="messageLabel">Mesaj</label>
+            <textarea id="message" placeholder="Mesajınızı yazın..." data-placeholder-key="messagePlaceholder"></textarea>
+
+            <div class="row">
+              <button class="primary" onclick="openPlatformChooser()" data-i18n="sendBtn">Gönder</button>
+              <button class="secondary" onclick="generateLink()" data-i18n="generateLinkBtn">Link Oluştur</button>
+              <button class="dark" onclick="copyLink()" data-i18n="copyLinkBtn">Linki Kopyala</button>
+              <button class="danger" onclick="clearLinkArea()" data-i18n="clearLinkBtn">Link Temizle</button>
+              <button class="warn" onclick="saveNumber()" data-i18n="saveNumberBtn">Numarayı Kaydet</button>
+              <button class="dark" onclick="loadSelectedCustomer()" data-i18n="loadSelectedCustomerBtn">Seçili Müşteriyi Getir</button>
+            </div>
+          </div>
+
+          <div class="status-line" id="linkOutput" data-i18n="readyText">Hazır.</div>
+
+          <div class="split-line"></div>
+
+          <div class="mini-card">
+            <h3 style="margin-top:0;" data-i18n="qrTitle">QR Kod Oluşturucu</h3>
+            <div class="small" data-i18n="qrSub">Numara ve mesaja göre QR kod oluşturur. Ücretsiz aktif.</div>
+            <div class="row" style="margin-top:10px;">
+              <button class="primary" onclick="generateQr()" data-i18n="generateQrBtn">QR Kod Oluştur</button>
+              <button class="dark" onclick="clearQr()" data-i18n="clearQrBtn">QR Temizle</button>
+            </div>
+            <div id="qrArea" class="qr-box"></div>
+          </div>
+        </div>
+
+        <div id="numaralar" class="tab-content">
+          <h2 class="section-title" data-i18n="numbersTitle">Numara Listesi</h2>
+          <div class="sub" data-i18n="numbersSub">Kaydettiğin numaralar burada görünür.</div>
+
+          <div class="row" style="margin-bottom:12px;">
+            <button class="secondary" onclick="exportCSV()" data-i18n="exportCsvBtn">CSV Dışa Aktar</button>
+            <button class="danger" onclick="clearNumbers()" data-i18n="clearNumbersBtn">Numaraları Temizle</button>
+          </div>
+
+          <div class="list" id="numberList"></div>
+        </div>
+
+        <div id="musteriler" class="tab-content">
+          <h2 class="section-title" data-i18n="customersTitle">Müşteri Kayıt Sistemi</h2>
+          <div class="sub" data-i18n="customersSub">Müşteri ekle, ara, seç, mesaj kutusuna taşı.</div>
+
+          <div class="grid2">
+            <div class="field">
+              <label data-i18n="customerNameLabel">Müşteri Adı</label>
+              <input type="text" id="custName" placeholder="Ad Soyad" data-placeholder-key="custNamePlaceholder">
+            </div>
+            <div class="field">
+              <label data-i18n="phoneLabel">Telefon</label>
+              <input type="text" id="custPhone" placeholder="0555 xxx xx xx veya 90555xxxxxxx" data-placeholder-key="custPhonePlaceholder">
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label data-i18n="noteLabel">Not</label>
+              <input type="text" id="custNote" placeholder="Örn: Sık sipariş verir" data-placeholder-key="custNotePlaceholder">
+            </div>
+            <div class="field">
+              <label data-i18n="searchLabel">Arama</label>
+              <input type="text" id="customerSearch" placeholder="İsim veya telefon ara..." oninput="renderCustomers()" data-placeholder-key="customerSearchPlaceholder">
+            </div>
+          </div>
+
+          <div class="row">
+            <button class="primary" onclick="saveCustomer()" data-i18n="saveCustomerBtn">Müşteriyi Kaydet</button>
+            <button class="secondary" onclick="updateCustomer()" data-i18n="updateCustomerBtn">Düzenlemeyi Kaydet</button>
+            <button class="dark" onclick="exportCustomersCSV()" data-i18n="exportCustomersBtn">Müşterileri Dışa Aktar</button>
+            <button class="dark" onclick="resetCustomerForm()" data-i18n="clearFormBtn">Formu Temizle</button>
+          </div>
+
+          <div class="status-line" id="customerStatus" data-i18n="customerReady">Müşteri sistemi hazır.</div>
+
+          <div class="split-line"></div>
+
+          <div class="list" id="customerList"></div>
+        </div>
+
+        <div id="geriBildirim" class="tab-content">
+          <h2 class="section-title" data-i18n="feedbackTitle">Geri Bildirim</h2>
+          <div class="sub" data-i18n="feedbackSub">Uygulama hakkındaki görüşlerini kaydet. Geri bildirimler cihazda saklanır.</div>
+
+          <div class="grid2">
+            <div class="field">
+              <label data-i18n="feedbackNameLabel">Ad Soyad</label>
+              <input type="text" id="feedbackName" placeholder="Adınızı yazın" data-placeholder-key="feedbackNamePlaceholder">
+            </div>
+            <div class="field">
+              <label data-i18n="feedbackContactLabel">İletişim</label>
+              <input type="text" id="feedbackContact" placeholder="Telefon veya e-posta" data-placeholder-key="feedbackContactPlaceholder">
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="feedbackMessageLabel">Geri Bildirim Mesajı</label>
+            <textarea id="feedbackMessage" placeholder="Öneri, hata bildirimi veya memnuniyet mesajınızı yazın..." data-placeholder-key="feedbackMessagePlaceholder"></textarea>
+          </div>
+
+          <div class="row">
+            <button class="primary" onclick="saveFeedback()" data-i18n="saveFeedbackBtn">Geri Bildirimi Kaydet</button>
+            <button class="dark" onclick="shareFeedbackByEmail()" data-i18n="sendFeedbackBtn">E-posta ile Gönder</button>
+            <button class="danger" onclick="clearFeedbacks()" data-i18n="clearFeedbackBtn">Geri Bildirimleri Temizle</button>
+          </div>
+
+          <div class="status-line" id="feedbackStatus" data-i18n="feedbackReady">Geri bildirim alanı hazır.</div>
+
+          <div class="split-line"></div>
+
+          <div class="list" id="feedbackList"></div>
+        </div>
+      </div>
+
+      <div class="panel sticky">
+        <h2 class="right-title" data-i18n="infoPanelTitle">Bilgi Paneli</h2>
+        <div class="mini-card tool-status-card">
+          <div class="premium-badge active" data-i18n="toolStatusBadge">🚀 ÇOK KANALLI ERİŞİM</div>
+          <div style="font-weight:700; margin-bottom:8px;" data-i18n="freeToolsTitle">Tek Mesaj - Çoklu Erişim</div>
+          <div class="small" data-i18n="freeToolsSub">Müşteriye ulaşma sürecini tek panelde hızlandır.</div>
+
+          <div class="status-line" style="margin-top:12px;" data-i18n="toolStatusList">
+            🚀 Tek mesajla birden fazla kanala gönder
+            <br>⚡ Daha hızlı geri dönüş al
+            <br>🛡️ Müşteri kaçırma riskini azalt
+            <br>📈 Satış dönüşünü artır
+          </div>
+
+          <div class="small" style="margin-top:10px; color:#ffe3a2;" data-i18n="toolAdNote">
+            QR + CSV + müşteri dışa aktarma ücretsiz aktif
+          </div>
+        </div>
+
+
+        <div class="mini-card guide-card">
+          <details>
+            <summary data-i18n="guideSummary">📘 Kullanım Kılavuzu</summary>
+            <ol class="guide-list">
+              <li data-i18n="guideStep1">Telefon numarası, kullanıcı adı veya profil linki yaz.</li>
+              <li data-i18n="guideStep2">Hazır mesaj seç veya mesajını kendin yaz.</li>
+              <li data-i18n="guideStep3">Gönder butonuna bas.</li>
+              <li data-i18n="guideStep4">Açılan küçük menüden SMS, WhatsApp, Messenger veya Instagram seç.</li>
+              <li data-i18n="guideStep5">Messenger ve Instagram’da hazır metin kopyalanır; açılan ekrana yapıştırıp gönder.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="mini-card">
+          <div class="small" data-i18n="totalNumbersLabel">Toplam numara</div>
+          <div class="big-number" id="totalNumbers">0</div>
+
+          <div class="small" data-i18n="totalCustomersLabel">Toplam müşteri</div>
+          <div class="big-number" id="totalCustomers">0</div>
+        </div>
+
+        <div class="contact-box">
+          <strong data-i18n="contactTitle">İşletmelere özel profesyonel uygulama ve yazılım hizmeti</strong>
+          <div style="margin-top:8px;" data-i18n="contactSub">Mesaj araçları, müşteri yönetimi, özel mobil uygulama ve işinize uygun dijital çözümler hazırlanır.</div>
+          <div style="margin-top:10px;" data-i18n="contactPhone">İletişim: 05452618709</div>
+          <div data-i18n="contactEmail">E-posta: pekcanmami@gmail.com</div>
+        </div>
+
+        <div class="mini-card guide-card support-card">
+          <details>
+            <summary data-i18n="supportSummary">❤️ Destek Ol / Hakkında</summary>
+            <div class="guide-list" style="padding-left:0; list-style:none;">
+              <p style="margin:10px 0 8px 0;" data-i18n="supportFreeText">DirectChat Global tamamen ücretsizdir.</p>
+              <p style="margin:0 0 8px 0;" data-i18n="supportHelpText">Uygulamayı beğendiyseniz geliştiriciye destek olmak için uygulamayı paylaşabilir, mağazada yorum ve puan verebilir, geri bildirim gönderebilirsiniz.</p>
+              <p style="margin:0 0 8px 0;" data-i18n="supportFutureText">Yakında geliştiricinin diğer uygulamalarını tanıtan resmi sayfa eklenecektir.</p>
+              <p style="margin:0;" data-i18n="supportThanksText">Teşekkürler ❤️</p>
+              <div class="split-line" style="margin:12px 0;"></div>
+              <p style="margin:0 0 8px 0;" data-i18n="platformDisclaimer">Bu uygulama herhangi bir mesajlaşma platformu ile resmi bağlantılı değildir.</p>
+              <p style="margin:0;" data-i18n="footerNote">Geliştirici: Muhammet Pekcan — MIT Lisansı (açık kaynak).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="platformChooserModal" class="platform-modal" onclick="closePlatformChooserOnBg(event)">
+    <div class="platform-modal-box">
+      <div class="platform-modal-head">
+        <strong data-i18n="platformModalTitle">Mesaj Türü Seç</strong>
+        <button class="dark platform-close" onclick="closePlatformChooser()">×</button>
+      </div>
+      <div class="small" style="margin-bottom:12px;" data-i18n="platformModalSub">Göndermek istediğin mesaj kanalını seç.</div>
+      <div class="platform-choice-grid">
+        <button class="primary" onclick="openMessageApp('sms')" data-i18n="platformSms">SMS</button>
+        <button class="secondary" onclick="openMessageApp('whatsapp')" data-i18n="platformWhatsapp">WhatsApp</button>
+        <button class="dark" onclick="openMessageApp('messenger')" data-i18n="platformMessenger">Messenger</button>
+        <button class="dark" onclick="openMessageApp('instagram')" data-i18n="platformInstagram">Instagram</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ADMOB TEST REKLAM ALANI - GERÇEK ID YOK -->
+  <div class="admob-test-banner" aria-label="AdMob Test Advertisement">
+    <span>TEST AD</span>
+    <small>AdMob test reklam alanı • Gerçek reklam ID kullanılmadı</small>
+  </div>
+
+
+  <script>
+    const FEEDBACK_EMAIL = "pekcanmami@gmail.com";
+
+    /* ADMOB TEST ID NOTU:
+       Şimdilik gerçek AdMob ID kullanılmıyor.
+       Android tarafında test banner ID: ca-app-pub-3940256099942544/6300978111
+       Onay geldikten sonra gerçek reklam birimi Android kod tarafında değiştirilir.
+    */
+    const ADMOB_TEST_MODE = true;
+    const ADMOB_TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
+
+
+    function installAndroidKeyboardFix() {
+      const root = document.documentElement;
+      const body = document.body;
+      const setVh = function () {
+        const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        root.style.setProperty("--app-vh", Math.max(320, Math.round(viewportHeight)) + "px");
+
+        if (window.visualViewport && window.innerHeight - window.visualViewport.height > 120) {
+          body.classList.add("keyboard-open");
+        } else {
+          body.classList.remove("keyboard-open");
+        }
+      };
+
+      setVh();
+      window.addEventListener("resize", setVh);
+      window.addEventListener("orientationchange", function () { setTimeout(setVh, 250); });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", setVh);
+        window.visualViewport.addEventListener("scroll", setVh);
+      }
+
+      document.addEventListener("focusin", function (event) {
+        const el = event.target;
+        if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+        setTimeout(function () {
+          try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+        }, 260);
+      });
+
+      document.addEventListener("focusout", function () {
+        setTimeout(setVh, 260);
+      });
+    }
+
+    installAndroidKeyboardFix();
+
+    function safeLoad(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+
+    function detectInitialLanguage() {
+      const saved = localStorage.getItem("wsp_lang");
+      if (saved) return saved;
+
+      const supported = ["tr","en","de","fr","es","it","zh","ko","ar"];
+      const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+        .map(function (x) { return String(x || "").toLowerCase(); });
+
+      for (const code of langs) {
+        const shortCode = code.split("-")[0];
+        if (supported.includes(shortCode)) return shortCode;
+      }
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (tz.includes("Istanbul")) return "tr";
+        if (tz.includes("Berlin") || tz.includes("Vienna") || tz.includes("Zurich")) return "de";
+        if (tz.includes("Paris")) return "fr";
+        if (tz.includes("Madrid")) return "es";
+        if (tz.includes("Rome")) return "it";
+        if (tz.includes("Seoul")) return "ko";
+        if (tz.includes("Shanghai") || tz.includes("Hong_Kong") || tz.includes("Taipei")) return "zh";
+        if (tz.includes("Riyadh") || tz.includes("Dubai") || tz.includes("Cairo")) return "ar";
+      } catch (e) {}
+
+      return "en";
+    }
+
+    let numbers = safeLoad("wtp_numbers", []);
+    let customers = safeLoad("wtp_customers", []);
+    let templates = safeLoad("wtp_templates", []);
+    let selectedCustomerId = localStorage.getItem("wtp_selectedCustomerId") || "";
+    let editingCustomerId = "";
+    let generatedMessageLink = "";
+    let splashHidden = false;
+    let feedbacks = safeLoad("wtp_feedbacks", []);
+    let currentLanguage = localStorage.getItem("wsp_lang") || detectInitialLanguage();
+    let lastAppliedTemplateKey = "";
+    const BUILT_IN_TEMPLATE_IDS = [];
+    function defaultTemplates() { return []; }
+    function syncBuiltInTemplates() {}
+    function ensureTemplates() {
+  if (!Array.isArray(templates)) {
+    templates = [];
+    localStorage.setItem("wtp_templates", JSON.stringify([]));
+  }
+}
+     const translations = {
+  tr: {
+    appName: "DirectChat Global",
+    splashSubtitle: "Global müşteri yönetim sistemi",
+    topTitle: "DirectChat Global",
+    topSubtitle: "Profesyonel müşteri yönetimi, hızlı mesaj ve satış destek sistemi",
+    tabMessages: "Mesajlar",
+    tabNumbers: "Numaralar",
+    tabCustomers: "Müşteriler",
+    tabFeedback: "Geri Bildirim",
+    senderTitle: "Mesaj Başlatıcı",
+    senderSub: "Numara gir, mesaj yaz, link üret veya mesaj uygulamasını aç.",
+    phoneLabel: "Telefon Numarası",
+    phonePlaceholder: "0555 xxx xx xx veya 90555xxxxxxx",
+    customerNameLabel: "Müşteri Adı",
+    customerNamePlaceholder: "Örn: Ahmet Yılmaz",
+    messageLabel: "Mesaj",
+    messagePlaceholder: "Mesajınızı yazın...",
+    sendBtn: "Gönder",
+    generateLinkBtn: "Link Oluştur",
+    copyLinkBtn: "Linki Kopyala",
+    clearLinkBtn: "Link Temizle",
+    saveNumberBtn: "Numarayı Kaydet",
+    loadSelectedCustomerBtn: "Seçili Müşteriyi Getir",
+    readyText: "Hazır.",
+    qrTitle: "QR Kod Oluşturucu",
+    qrSub: "Numara ve mesaja göre QR kod oluşturur. Ücretsiz aktif.",
+    generateQrBtn: "QR Kod Oluştur",
+    clearQrBtn: "QR Temizle",
+    numbersTitle: "Numara Listesi",
+    numbersSub: "Kaydettiğin numaralar burada görünür.",
+    exportCsvBtn: "CSV Dışa Aktar",
+    clearNumbersBtn: "Numaraları Temizle",
+    customersTitle: "Müşteri Kayıt Sistemi",
+    customersSub: "Müşteri ekle, ara, seç, mesaj kutusuna taşı.",
+    noteLabel: "Not",
+    searchLabel: "Arama",
+    custNamePlaceholder: "Ad Soyad",
+    custPhonePlaceholder: "0555 xxx xx xx veya 90555xxxxxxx",
+    custNotePlaceholder: "Örn: Sık sipariş verir",
+    customerSearchPlaceholder: "İsim veya telefon ara...",
+    saveCustomerBtn: "Müşteriyi Kaydet",
+    updateCustomerBtn: "Düzenlemeyi Kaydet",
+    clearFormBtn: "Formu Temizle",
+    exportCustomersBtn: "Müşterileri Dışa Aktar",
+    noCustomersToExport: "Dışa aktarılacak müşteri yok.",
+    customersCsvFileName: "musteriler.csv",
+    featureCustomerExport: "Müşteri dışa aktarma",
+    customerReady: "Müşteri sistemi hazır.",
+    feedbackTitle: "Geri Bildirim",
+    feedbackSub: "Uygulama hakkındaki görüşlerini kaydet. Geri bildirimler cihazda saklanır.",
+    feedbackNameLabel: "Ad Soyad",
+    feedbackContactLabel: "İletişim",
+    feedbackMessageLabel: "Geri Bildirim Mesajı",
+    feedbackNamePlaceholder: "Adınızı yazın",
+    feedbackContactPlaceholder: "Telefon veya e-posta",
+    feedbackMessagePlaceholder: "Öneri, hata bildirimi veya memnuniyet mesajınızı yazın...",
+    saveFeedbackBtn: "Geri Bildirimi Kaydet",
+    sendFeedbackBtn: "E-posta ile Gönder",
+    clearFeedbackBtn: "Geri Bildirimleri Temizle",
+    feedbackReady: "Geri bildirim alanı hazır.",
+    infoPanelTitle: "Bilgi Paneli",
+    totalNumbersLabel: "Toplam numara",
+    totalCustomersLabel: "Toplam müşteri",
+    contactTitle: "İşletmelere özel profesyonel uygulama ve yazılım hizmeti",
+    contactSub: "Mesaj araçları, müşteri yönetimi, özel mobil uygulama ve işinize uygun dijital çözümler hazırlanır.",
+    contactPhone: "İletişim: 05452618709",
+    contactEmail: "E-posta: pekcanmami@gmail.com",
+    footerNote: "Geliştirici: Muhammet Pekcan — MIT Lisansı (açık kaynak).",
+    supportSummary: "❤️ Destek Ol / Hakkında",
+    supportFreeText: "DirectChat Global tamamen ücretsizdir.",
+    supportHelpText: "Uygulamayı beğendiyseniz geliştiriciye destek olmak için uygulamayı paylaşabilir, mağazada yorum ve puan verebilir, geri bildirim gönderebilirsiniz.",
+    supportFutureText: "Yakında geliştiricinin diğer uygulamalarını tanıtan resmi sayfa eklenecektir.",
+    supportThanksText: "Teşekkürler ❤️",
+    platformDisclaimer: "Bu uygulama herhangi bir mesajlaşma platformu ile resmi bağlantılı değildir.",
+    noNumberYet: "Henüz numara kaydı yok.",
+    unnamed: "İsimsiz",
+    useBtn: "Kullan",
+    deleteBtn: "Sil",
+    numberMoved: "Numara mesaj alanına getirildi.",
+    clearNumbersConfirm: "Tüm numaralar silinsin mi?",
+    enterNumberFirst: "Önce telefon numarası gir.",
+    missingPhone: "Telefon numarası eksik.",
+    messageAppOpening: "Mesaj uygulaması açılıyor...",
+    saveNumberNeed: "Kaydetmek için numara gir.",
+    numberSaved: "Numara kaydedildi.",
+    needNamePhone: "Ad ve telefon gerekli.",
+    customerSaved: "Müşteri kaydedildi.",
+    noCustomerFound: "Müşteri bulunamadı.",
+    noNote: "Not yok",
+    editBtn: "Düzenle",
+    selectBtn: "Seç",
+    toMessageBoxBtn: "Mesaj Kutusuna",
+    editModeOpen: "Düzenleme modu açık.",
+    chooseCustomerFirst: "Önce düzenlenecek müşteriyi seç.",
+    customerUpdated: "Müşteri bilgisi güncellendi.",
+    customerDeleted: "Müşteri silindi.",
+    customerSelected: "{name} seçildi.",
+    noSelectedCustomer: "Seçili müşteri yok.",
+    selectedCustomerNotFound: "Seçili müşteri bulunamadı.",
+    selectedCustomerLoaded: "Seçili müşteri mesaj alanına getirildi.",
+    customerMoved: "Müşteri mesaj alanına taşındı.",
+    feedbackSaved: "Geri bildirim kaydedildi.",
+    feedbackNeedMessage: "Geri bildirim mesajı gerekli.",
+    feedbackNone: "Henüz geri bildirim yok.",
+    feedbackClearConfirm: "Tüm geri bildirimler silinsin mi?",
+    feedbackCleared: "Geri bildirimler temizlendi.",
+    feedbackSentMail: "E-posta ekranı açılıyor...",
+    feedbackMailSubject: "DirectChat Geri Bildirim",
+    feedbackCardNoName: "Adsız",
+    feedbackContactEmpty: "İletişim yok",
+    generatedLinkTitle: "Oluşan link:",
+    linkCopied: "Link kopyalandı.",
+    copyFailed: "Kopyalama başarısız.",
+    createLinkOrPhone: "Önce link oluştur veya telefon gir.",
+    qrNeedPhone: "QR için önce telefon numarası gir.",
+    qrReady: "QR kod hazır.",
+    qrFailed: "QR yüklenemedi.",
+    qrCreated: "QR kod oluşturuldu.",
+    qrCleared: "QR alanı temizlendi.",
+    noNumbersToExport: "Dışa aktarılacak numara yok.",
+    csvFileName: "numaralar.csv",
+    featureQr: "QR Kod",
+    templateAppliedText: "{title} hazır mesajı eklendi."
+  },
+
+  en: {
+    appName: "DirectChat Global",
+    splashSubtitle: "Professional customer management",
+    topTitle: "DirectChat Global",
+    topSubtitle: "Professional customer management, quick messaging and sales support system",
+    tabMessages: "Messages",
+    tabNumbers: "Numbers",
+    tabCustomers: "Customers",
+    tabFeedback: "Feedback",
+    senderTitle: "Message Launcher",
+    senderSub: "Enter a number, write a message, create a link or open the message app directly.",
+    phoneLabel: "Phone Number",
+    phonePlaceholder: "0555 xxx xx xx or 90555xxxxxxx",
+    customerNameLabel: "Customer Name",
+    customerNamePlaceholder: "Example: John Smith",
+    messageLabel: "Message",
+    messagePlaceholder: "Type your message...",
+    sendBtn: "Send",
+    generateLinkBtn: "Create Link",
+    copyLinkBtn: "Copy Link",
+    clearLinkBtn: "Clear Link",
+    saveNumberBtn: "Save Number",
+    loadSelectedCustomerBtn: "Load Selected Customer",
+    readyText: "Ready.",
+    qrTitle: "QR Code Generator",
+    qrSub: "Creates a QR code from the number and message. Unlocked by watching an ad.",
+    generateQrBtn: "Generate QR Code",
+    clearQrBtn: "Clear QR",
+    numbersTitle: "Number List",
+    numbersSub: "Your saved numbers appear here.",
+    exportCsvBtn: "Export CSV",
+    clearNumbersBtn: "Clear Numbers",
+    customersTitle: "Customer Record System",
+    customersSub: "Add, search, select customers and move them to the message box.",
+    noteLabel: "Note",
+    searchLabel: "Search",
+    custNamePlaceholder: "Full Name",
+    custPhonePlaceholder: "0555 xxx xx xx or 90555xxxxxxx",
+    custNotePlaceholder: "Example: Orders frequently",
+    customerSearchPlaceholder: "Search name or phone...",
+    saveCustomerBtn: "Save Customer",
+    updateCustomerBtn: "Save Changes",
+    clearFormBtn: "Clear Form",
+    exportCustomersBtn: "Export Customers",
+    noCustomersToExport: "No customers to export.",
+    customersCsvFileName: "customers.csv",
+    featureCustomerExport: "Customer export",
+    customerReady: "Customer system is ready.",
+    feedbackTitle: "Feedback",
+    feedbackSub: "Save your thoughts about the app. Feedback is stored on the device.",
+    feedbackNameLabel: "Full Name",
+    feedbackContactLabel: "Contact",
+    feedbackMessageLabel: "Feedback Message",
+    feedbackNamePlaceholder: "Enter your name",
+    feedbackContactPlaceholder: "Phone or email",
+    feedbackMessagePlaceholder: "Write your suggestion, bug report or satisfaction message...",
+    saveFeedbackBtn: "Save Feedback",
+    sendFeedbackBtn: "Send by Email",
+    clearFeedbackBtn: "Clear Feedback",
+    feedbackReady: "Feedback area is ready.",
+    infoPanelTitle: "Info Panel",
+    totalNumbersLabel: "Total numbers",
+    totalCustomersLabel: "Total customers",
+    contactTitle: "Professional software and app service for businesses",
+    contactSub: "Messaging tools, customer management, custom mobile apps and digital solutions for your business.",
+    contactPhone: "Contact: 05452618709",
+    contactEmail: "Email: pekcanmami@gmail.com",
+    footerNote: "Developer: Muhammet Pekcan — MIT License (open source).",
+    supportSummary: "❤️ Support / About",
+    supportFreeText: "DirectChat Global is completely free.",
+    supportHelpText: "If you like the app, you can support the developer by sharing it, leaving a store rating and review, or sending feedback.",
+    supportFutureText: "An official page introducing the developer’s other apps will be added soon.",
+    supportThanksText: "Thank you ❤️",
+    platformDisclaimer: "This app is not officially affiliated with any messaging platform.",
+    noNumberYet: "No saved number yet.",
+    unnamed: "Unnamed",
+    useBtn: "Use",
+    deleteBtn: "Delete",
+    numberMoved: "Number moved to the message area.",
+    clearNumbersConfirm: "Delete all numbers?",
+    enterNumberFirst: "Enter a phone number first.",
+    missingPhone: "Phone number is missing.",
+    messageAppOpening: "Opening message app...",
+    saveNumberNeed: "Enter a number to save.",
+    numberSaved: "Number saved.",
+    needNamePhone: "Name and phone are required.",
+    customerSaved: "Customer saved.",
+    noCustomerFound: "Customer not found.",
+    noNote: "No note",
+    editBtn: "Edit",
+    selectBtn: "Select",
+    toMessageBoxBtn: "To Message Box",
+    editModeOpen: "Edit mode is active.",
+    chooseCustomerFirst: "Select a customer to edit first.",
+    customerUpdated: "Customer updated.",
+    customerDeleted: "Customer deleted.",
+    customerSelected: "{name} selected.",
+    noSelectedCustomer: "No selected customer.",
+    selectedCustomerNotFound: "Selected customer not found.",
+    selectedCustomerLoaded: "Selected customer moved to the message area.",
+    customerMoved: "Customer moved to the message area.",
+    feedbackSaved: "Feedback saved.",
+    feedbackNeedMessage: "Feedback message is required.",
+    feedbackNone: "No feedback yet.",
+    feedbackClearConfirm: "Delete all feedback?",
+    feedbackCleared: "Feedback cleared.",
+    feedbackSentMail: "Opening email screen...",
+    feedbackMailSubject: "DirectChat Feedback",
+    feedbackCardNoName: "Anonymous",
+    feedbackContactEmpty: "No contact",
+    generatedLinkTitle: "Generated link:",
+    linkCopied: "Link copied.",
+    copyFailed: "Copy failed.",
+    createLinkOrPhone: "Create a link or enter a phone first.",
+    qrNeedPhone: "Enter a phone number first for QR.",
+    qrReady: "QR code ready.",
+    qrFailed: "QR could not be loaded.",
+    qrCreated: "QR code created.",
+    qrCleared: "QR area cleared.",
+    noNumbersToExport: "No numbers to export.",
+    csvFileName: "numbers.csv",
+    featureQr: "QR Code",
+    templateAppliedText: "{title} ready message added."
+},
+de: {
+  appName: "DirectChat Global",
+  splashSubtitle: "Globales Kundenverwaltungssystem",
+  topTitle: "DirectChat Global",
+  topSubtitle: "Professionelles Kundenmanagement, Schnellnachrichten und Vertriebsunterstützungssystem",
+  tabMessages: "Nachrichten",
+  tabNumbers: "Nummern",
+  tabCustomers: "Kunden",
+  tabFeedback: "Feedback",
+  senderTitle: "Message Launcher",
+  senderSub: "Nummer eingeben, Nachricht schreiben, Link erstellen oder die Nachrichten-App direkt öffnen.",
+  phoneLabel: "Telefonnummer",
+  phonePlaceholder: "0555 xxx xx xx oder 90555xxxxxxx",
+  customerNameLabel: "Kundenname",
+  customerNamePlaceholder: "Z. B.: Ahmet Yılmaz",
+  messageLabel: "Nachricht",
+  messagePlaceholder: "Schreiben Sie Ihre Nachricht...",
+  sendBtn: "Senden",
+  generateLinkBtn: "Link erstellen",
+  copyLinkBtn: "Link kopieren",
+  clearLinkBtn: "Link löschen",
+  saveNumberBtn: "Nummer speichern",
+  loadSelectedCustomerBtn: "Ausgewählten Kunden laden",
+  readyText: "Bereit.",
+  qrTitle: "QR-Code Generator 🎬",
+  qrSub: "Erstellt einen QR-Code aus Nummer und Nachricht. Wird durch Ansehen einer Werbung freigeschaltet.",
+  generateQrBtn: "QR-Code erstellen",
+  clearQrBtn: "QR löschen",
+  numbersTitle: "Nummernliste",
+  numbersSub: "Ihre gespeicherten Nummern werden hier angezeigt.",
+  exportCsvBtn: "CSV exportieren 🎬",
+  clearNumbersBtn: "Nummern löschen",
+  customersTitle: "Kundenverwaltung",
+  customersSub: "Kunden hinzufügen, suchen, auswählen und ins Nachrichtenfeld übertragen.",
+  noteLabel: "Notiz",
+  searchLabel: "Suche",
+  custNamePlaceholder: "Vor- und Nachname",
+  custPhonePlaceholder: "0555 xxx xx xx oder 90555xxxxxxx",
+  custNotePlaceholder: "Z. B.: Bestellt häufig",
+  customerSearchPlaceholder: "Nach Name oder Telefonnummer suchen...",
+  saveCustomerBtn: "Kunden speichern",
+  updateCustomerBtn: "Änderungen speichern",
+  clearFormBtn: "Formular leeren",
+  exportCustomersBtn: "Kunden exportieren 🎬",
+  noCustomersToExport: "Keine Kunden zum Exportieren vorhanden.",
+  customersCsvFileName: "kunden.csv",
+  featureCustomerExport: "Kundenexport",
+  customerReady: "Kundensystem ist bereit.",
+  feedbackTitle: "Feedback",
+  feedbackSub: "Speichern Sie Ihre Meinung zur App. Feedback wird auf dem Gerät gespeichert.",
+  feedbackNameLabel: "Vor- und Nachname",
+  feedbackContactLabel: "Kontakt",
+  feedbackMessageLabel: "Feedback-Nachricht",
+  feedbackNamePlaceholder: "Geben Sie Ihren Namen ein",
+  feedbackContactPlaceholder: "Telefon oder E-Mail",
+  feedbackMessagePlaceholder: "Schreiben Sie Ihren Vorschlag, Fehlerbericht oder Ihre Zufriedenheitsnachricht...",
+  saveFeedbackBtn: "Feedback speichern",
+  sendFeedbackBtn: "Per E-Mail senden",
+  clearFeedbackBtn: "Feedback löschen",
+  feedbackReady: "Feedback-Bereich ist bereit.",
+  infoPanelTitle: "Info Panel",
+  totalNumbersLabel: "Gesamtzahl Nummern",
+  totalCustomersLabel: "Gesamtzahl Kunden",
+  contactTitle: "Professionelle App- und Softwarelösungen für Unternehmen",
+  contactSub: "Messaging-Tools, Kundenverwaltung, individuelle mobile Apps und digitale Lösungen für Ihr Unternehmen.",
+  contactPhone: "Kontakt: 05452618709",
+  contactEmail: "E-Mail: pekcanmami@gmail.com",
+  footerNote: "Entwickler: Muhammet Pekcan — MIT-Lizenz (Open Source).",
+    supportSummary: "❤️ Unterstützen / Über die App",
+    supportFreeText: "DirectChat Global ist vollständig kostenlos.",
+    supportHelpText: "Wenn Ihnen die App gefällt, können Sie den Entwickler unterstützen, indem Sie die App teilen, im Store bewerten und eine Rezension schreiben oder Feedback senden.",
+    supportFutureText: "Eine offizielle Seite mit den weiteren Apps des Entwicklers wird bald hinzugefügt.",
+    supportThanksText: "Vielen Dank ❤️",
+    platformDisclaimer: "Diese App steht in keiner offiziellen Verbindung zu einer Messaging-Plattform.",
+  noNumberYet: "Noch keine Nummer gespeichert.",
+  unnamed: "Unbenannt",
+  useBtn: "Verwenden",
+  deleteBtn: "Löschen",
+  numberMoved: "Nummer wurde in das Nachrichtenfeld übertragen.",
+  clearNumbersConfirm: "Alle Nummern löschen?",
+  enterNumberFirst: "Geben Sie zuerst eine Telefonnummer ein.",
+  missingPhone: "Telefonnummer fehlt.",
+  messageAppOpening: "Nachrichten-App wird geöffnet...",
+  saveNumberNeed: "Geben Sie zum Speichern eine Nummer ein.",
+  numberSaved: "Nummer gespeichert.",
+  needNamePhone: "Name und Telefonnummer sind erforderlich.",
+  customerSaved: "Kunde gespeichert.",
+  noCustomerFound: "Kunde nicht gefunden.",
+  noNote: "Keine Notiz",
+  editBtn: "Bearbeiten",
+  selectBtn: "Auswählen",
+  toMessageBoxBtn: "Ins Nachrichtenfeld",
+  editModeOpen: "Bearbeitungsmodus ist aktiv.",
+  chooseCustomerFirst: "Wählen Sie zuerst einen Kunden zum Bearbeiten aus.",
+  customerUpdated: "Kundendaten aktualisiert.",
+  customerDeleted: "Kunde gelöscht.",
+  customerSelected: "{name} ausgewählt.",
+  noSelectedCustomer: "Kein Kunde ausgewählt.",
+  selectedCustomerNotFound: "Ausgewählter Kunde nicht gefunden.",
+  selectedCustomerLoaded: "Ausgewählter Kunde wurde in das Nachrichtenfeld geladen.",
+  customerMoved: "Kunde wurde in das Nachrichtenfeld übertragen.",
+  feedbackSaved: "Feedback gespeichert.",
+  feedbackNeedMessage: "Feedback-Nachricht ist erforderlich.",
+  feedbackNone: "Noch kein Feedback vorhanden.",
+  feedbackClearConfirm: "Gesamtes Feedback löschen?",
+  feedbackCleared: "Feedback gelöscht.",
+  feedbackSentMail: "E-Mail-Fenster wird geöffnet...",
+  feedbackMailSubject: "DirectChat Feedback",
+  feedbackCardNoName: "Unbekannt",
+  feedbackContactEmpty: "Kein Kontakt",
+  generatedLinkTitle: "Erstellter Link:",
+  linkCopied: "Link kopiert.",
+  copyFailed: "Kopieren fehlgeschlagen.",
+  createLinkOrPhone: "Erstellen Sie zuerst einen Link oder geben Sie eine Telefonnummer ein.",
+  qrNeedPhone: "Für QR zuerst eine Telefonnummer eingeben.",
+  qrReady: "QR-Code bereit.",
+  qrFailed: "QR-Code konnte nicht geladen werden.",
+  qrCreated: "QR-Code erstellt.",
+  qrCleared: "QR-Bereich geleert.",
+  noNumbersToExport: "Keine Nummern zum Exportieren vorhanden.",
+  csvFileName: "nummern.csv",
+  featureQr: "QR-Code",
+    templateAppliedText: "Fertige Nachricht \"{title}\" wurde eingefügt."
+},
+fr: {appName: "DirectChat Global",
+  splashSubtitle: "Gestion professionnelle des clients",
+  topTitle: "DirectChat Global",
+  topSubtitle: "Gestion professionnelle des clients, messagerie rapide et système d’assistance commerciale",
+  tabMessages: "Messages",
+  tabNumbers: "Numéros",
+  tabCustomers: "Clients",
+  tabFeedback: "Avis",
+  senderTitle: "Lanceur de message",
+  senderSub: "Entrez un numéro, écrivez un message, créez un lien ou ouvrez directement l’application de messagerie.",
+  phoneLabel: "Numéro de téléphone",
+  phonePlaceholder: "0555 xxx xx xx ou 90555xxxxxxx",
+  customerNameLabel: "Nom du client",
+  customerNamePlaceholder: "Ex : Jean Dupont",
+  messageLabel: "Message",
+  messagePlaceholder: "Écrivez votre message...",
+  sendBtn: "Envoyer",
+  generateLinkBtn: "Créer le lien",
+  copyLinkBtn: "Copier le lien",
+  clearLinkBtn: "Effacer le lien",
+  saveNumberBtn: "Enregistrer le numéro",
+  loadSelectedCustomerBtn: "Charger le client sélectionné",
+  readyText: "Prêt.",
+  qrTitle: "Générateur de code QR 🎬",
+  qrSub: "Crée un code QR à partir du numéro et du message. Se déverrouille en regardant une publicité.",
+  generateQrBtn: "Créer le code QR",
+  clearQrBtn: "Effacer le QR",
+  numbersTitle: "Liste des numéros",
+  numbersSub: "Vos numéros enregistrés apparaissent ici.",
+  exportCsvBtn: "Exporter CSV 🎬",
+  clearNumbersBtn: "Effacer les numéros",
+  customersTitle: "Système d’enregistrement client",
+  customersSub: "Ajoutez, recherchez, sélectionnez des clients et transférez-les vers la zone de message.",
+  noteLabel: "Note",
+  searchLabel: "Rechercher",
+  custNamePlaceholder: "Nom complet",
+  custPhonePlaceholder: "0555 xxx xx xx ou 90555xxxxxxx",
+  custNotePlaceholder: "Ex : Commande souvent",
+  customerSearchPlaceholder: "Rechercher par nom ou téléphone...",
+  saveCustomerBtn: "Enregistrer le client",
+  updateCustomerBtn: "Enregistrer les modifications",
+  clearFormBtn: "Effacer le formulaire",
+  exportCustomersBtn: "Exporter les clients 🎬",
+  noCustomersToExport: "Aucun client à exporter.",
+  customersCsvFileName: "clients.csv",
+  featureCustomerExport: "Export des clients",
+  customerReady: "Le système client est prêt.",
+  feedbackTitle: "Avis",
+  feedbackSub: "Enregistrez votre avis sur l’application. Les avis sont stockés sur l’appareil.",
+  feedbackNameLabel: "Nom complet",
+  feedbackContactLabel: "Contact",
+  feedbackMessageLabel: "Message d’avis",
+  feedbackNamePlaceholder: "Entrez votre nom",
+  feedbackContactPlaceholder: "Téléphone ou e-mail",
+  feedbackMessagePlaceholder: "Écrivez votre suggestion, signalement de bug ou message de satisfaction...",
+  saveFeedbackBtn: "Enregistrer l’avis",
+  sendFeedbackBtn: "Envoyer par e-mail",
+  clearFeedbackBtn: "Effacer les avis",
+  feedbackReady: "La zone d’avis est prête.",
+  infoPanelTitle: "Panneau d’information",
+  totalNumbersLabel: "Nombre total de numéros",
+  totalCustomersLabel: "Nombre total de clients",
+  contactTitle: "Service professionnel d’applications et de logiciels pour les entreprises",
+  contactSub: "Outils de messagerie, gestion client, applications mobiles personnalisées et solutions numériques adaptées à votre activité.",
+  contactPhone: "Contact : 05452618709",
+  contactEmail: "E-mail : pekcanmami@gmail.com",
+  footerNote: "Développeur : Muhammet Pekcan — Licence MIT (open source).",
+    supportSummary: "❤️ Soutenir / À propos",
+    supportFreeText: "DirectChat Global est entièrement gratuit.",
+    supportHelpText: "Si vous aimez l’application, vous pouvez soutenir le développeur en la partageant, en laissant une note et un avis sur la boutique, ou en envoyant un retour.",
+    supportFutureText: "Une page officielle présentant les autres applications du développeur sera bientôt ajoutée.",
+    supportThanksText: "Merci ❤️",
+    platformDisclaimer: "Cette application n’est officiellement affiliée à aucune plateforme de messagerie.",
+  noNumberYet: "Aucun numéro enregistré pour le moment.",
+  unnamed: "Sans nom",
+  useBtn: "Utiliser",
+  deleteBtn: "Supprimer",
+  numberMoved: "Le numéro a été transféré vers la zone de message.",
+  clearNumbersConfirm: "Supprimer tous les numéros ?",
+  enterNumberFirst: "Entrez d’abord un numéro de téléphone.",
+  missingPhone: "Le numéro de téléphone est manquant.",
+  messageAppOpening: "Ouverture de l’application de messagerie...",
+  saveNumberNeed: "Entrez un numéro à enregistrer.",
+  numberSaved: "Numéro enregistré.",
+  needNamePhone: "Le nom et le téléphone sont obligatoires.",
+  customerSaved: "Client enregistré.",
+  noCustomerFound: "Client introuvable.",
+  noNote: "Aucune note",
+  editBtn: "Modifier",
+  selectBtn: "Sélectionner",
+  toMessageBoxBtn: "Vers la zone de message",
+  editModeOpen: "Le mode modification est actif.",
+  chooseCustomerFirst: "Sélectionnez d’abord un client à modifier.",
+  customerUpdated: "Client mis à jour.",
+  customerDeleted: "Client supprimé.",
+  customerSelected: "{name} sélectionné.",
+  noSelectedCustomer: "Aucun client sélectionné.",
+  selectedCustomerNotFound: "Client sélectionné introuvable.",
+  selectedCustomerLoaded: "Le client sélectionné a été transféré vers la zone de message.",
+  customerMoved: "Le client a été transféré vers la zone de message.",
+  feedbackSaved: "Avis enregistré.",
+  feedbackNeedMessage: "Le message d’avis est obligatoire.",
+  feedbackNone: "Aucun avis pour le moment.",
+  feedbackClearConfirm: "Supprimer tous les avis ?",
+  feedbackCleared: "Avis effacés.",
+  feedbackSentMail: "Ouverture de l’écran e-mail...",
+  feedbackMailSubject: "Avis DirectChat",
+  feedbackCardNoName: "Anonyme",
+  feedbackContactEmpty: "Aucun contact",
+  generatedLinkTitle: "Lien généré :",
+  linkCopied: "Lien copié.",
+  copyFailed: "Échec de la copie.",
+  createLinkOrPhone: "Créez d’abord un lien ou entrez un numéro de téléphone.",
+  qrNeedPhone: "Entrez d’abord un numéro pour le QR.",
+  qrReady: "Code QR prêt.",
+  qrFailed: "Le code QR n’a pas pu être chargé.",
+  qrCreated: "Code QR créé.",
+  qrCleared: "Zone QR effacée.",
+  noNumbersToExport: "Aucun numéro à exporter.",
+  csvFileName: "numeros.csv",
+  featureQr: "Code QR",
+    templateAppliedText: "Le message prêt \"{title}\" a été ajouté."},
+es: {appName: "DirectChat Global",
+  splashSubtitle: "Gestión profesional de clientes",
+  topTitle: "DirectChat Global",
+  topSubtitle: "Gestión profesional de clientes, mensajería rápida y sistema de apoyo comercial",
+  tabMessages: "Mensajes",
+  tabNumbers: "Números",
+  tabCustomers: "Clientes",
+  tabFeedback: "Opiniones",
+  senderTitle: "Lanzador de mensajes",
+  senderSub: "Introduce un número, escribe un mensaje, crea un enlace o abre directamente la aplicación de mensajería.",
+  phoneLabel: "Número de teléfono",
+  phonePlaceholder: "0555 xxx xx xx o 90555xxxxxxx",
+  customerNameLabel: "Nombre del cliente",
+  customerNamePlaceholder: "Ej.: Juan Pérez",
+  messageLabel: "Mensaje",
+  messagePlaceholder: "Escribe tu mensaje...",
+  sendBtn: "Enviar",
+  generateLinkBtn: "Crear enlace",
+  copyLinkBtn: "Copiar enlace",
+  clearLinkBtn: "Borrar enlace",
+  saveNumberBtn: "Guardar número",
+  loadSelectedCustomerBtn: "Cargar cliente seleccionado",
+  readyText: "Listo.",
+  qrTitle: "Generador de código QR 🎬",
+  qrSub: "Crea un código QR a partir del número y el mensaje. Se desbloquea viendo un anuncio.",
+  generateQrBtn: "Crear código QR",
+  clearQrBtn: "Borrar QR",
+  numbersTitle: "Lista de números",
+  numbersSub: "Tus números guardados aparecen aquí.",
+  exportCsvBtn: "Exportar CSV 🎬",
+  clearNumbersBtn: "Borrar números",
+  customersTitle: "Sistema de registro de clientes",
+  customersSub: "Agrega, busca, selecciona clientes y llévalos al cuadro de mensaje.",
+  noteLabel: "Nota",
+  searchLabel: "Buscar",
+  custNamePlaceholder: "Nombre completo",
+  custPhonePlaceholder: "0555 xxx xx xx o 90555xxxxxxx",
+  custNotePlaceholder: "Ej.: Hace pedidos con frecuencia",
+  customerSearchPlaceholder: "Buscar por nombre o teléfono...",
+  saveCustomerBtn: "Guardar cliente",
+  updateCustomerBtn: "Guardar cambios",
+  clearFormBtn: "Limpiar formulario",
+  exportCustomersBtn: "Exportar clientes 🎬",
+  noCustomersToExport: "No hay clientes para exportar.",
+  customersCsvFileName: "clientes.csv",
+  featureCustomerExport: "Exportación de clientes",
+  customerReady: "El sistema de clientes está listo.",
+  feedbackTitle: "Opiniones",
+  feedbackSub: "Guarda tus comentarios sobre la aplicación. Las opiniones se almacenan en el dispositivo.",
+  feedbackNameLabel: "Nombre completo",
+  feedbackContactLabel: "Contacto",
+  feedbackMessageLabel: "Mensaje de opinión",
+  feedbackNamePlaceholder: "Escribe tu nombre",
+  feedbackContactPlaceholder: "Teléfono o correo electrónico",
+  feedbackMessagePlaceholder: "Escribe tu sugerencia, reporte de error o mensaje de satisfacción...",
+  saveFeedbackBtn: "Guardar opinión",
+  sendFeedbackBtn: "Enviar por correo",
+  clearFeedbackBtn: "Borrar opiniones",
+  feedbackReady: "La sección de opiniones está lista.",
+  infoPanelTitle: "Panel de información",
+  totalNumbersLabel: "Total de números",
+  totalCustomersLabel: "Total de clientes",
+  contactTitle: "Servicio profesional de aplicaciones y software para empresas",
+  contactSub: "Herramientas de mensajería, gestión de clientes, aplicaciones móviles personalizadas y soluciones digitales adaptadas a tu negocio.",
+  contactPhone: "Contacto: 05452618709",
+  contactEmail: "Correo electrónico: pekcanmami@gmail.com",
+  footerNote: "Desarrollador: Muhammet Pekcan — Licencia MIT (código abierto).",
+    supportSummary: "❤️ Apoyar / Acerca de",
+    supportFreeText: "DirectChat Global es completamente gratis.",
+    supportHelpText: "Si te gusta la aplicación, puedes apoyar al desarrollador compartiéndola, dejando una valoración y reseña en la tienda o enviando comentarios.",
+    supportFutureText: "Pronto se añadirá una página oficial con las otras aplicaciones del desarrollador.",
+    supportThanksText: "Gracias ❤️",
+    platformDisclaimer: "Esta aplicación no está afiliada oficialmente a ninguna plataforma de mensajería.",
+  noNumberYet: "Todavía no hay números guardados.",
+  unnamed: "Sin nombre",
+  useBtn: "Usar",
+  deleteBtn: "Eliminar",
+  numberMoved: "El número se movió al área de mensajes.",
+  clearNumbersConfirm: "¿Eliminar todos los números?",
+  enterNumberFirst: "Primero introduce un número de teléfono.",
+  missingPhone: "Falta el número de teléfono.",
+  messageAppOpening: "Abriendo la aplicación de mensajería...",
+  saveNumberNeed: "Introduce un número para guardarlo.",
+  numberSaved: "Número guardado.",
+  needNamePhone: "El nombre y el teléfono son obligatorios.",
+  customerSaved: "Cliente guardado.",
+  noCustomerFound: "Cliente no encontrado.",
+  noNote: "Sin nota",
+  editBtn: "Editar",
+  selectBtn: "Seleccionar",
+  toMessageBoxBtn: "Al cuadro de mensaje",
+  editModeOpen: "El modo de edición está activo.",
+  chooseCustomerFirst: "Primero selecciona un cliente para editar.",
+  customerUpdated: "Cliente actualizado.",
+  customerDeleted: "Cliente eliminado.",
+  customerSelected: "{name} seleccionado.",
+  noSelectedCustomer: "No hay ningún cliente seleccionado.",
+  selectedCustomerNotFound: "No se encontró el cliente seleccionado.",
+  selectedCustomerLoaded: "El cliente seleccionado se movió al área de mensajes.",
+  customerMoved: "El cliente se movió al área de mensajes.",
+  feedbackSaved: "Opinión guardada.",
+  feedbackNeedMessage: "El mensaje de opinión es obligatorio.",
+  feedbackNone: "Todavía no hay opiniones.",
+  feedbackClearConfirm: "¿Eliminar todas las opiniones?",
+  feedbackCleared: "Opiniones borradas.",
+  feedbackSentMail: "Abriendo la pantalla de correo...",
+  feedbackMailSubject: "Opinión de DirectChat",
+  feedbackCardNoName: "Anónimo",
+  feedbackContactEmpty: "Sin contacto",
+  generatedLinkTitle: "Enlace generado:",
+  linkCopied: "Enlace copiado.",
+  copyFailed: "Error al copiar.",
+  createLinkOrPhone: "Primero crea un enlace o introduce un número de teléfono.",
+  qrNeedPhone: "Primero introduce un número para el QR.",
+  qrReady: "Código QR listo.",
+  qrFailed: "No se pudo cargar el código QR.",
+  qrCreated: "Código QR creado.",
+  qrCleared: "Área QR borrada.",
+  noNumbersToExport: "No hay números para exportar.",
+  csvFileName: "numeros.csv",
+  featureQr: "Código QR",
+    templateAppliedText: "Se agregó el mensaje listo \"{title}\"."
+},
+it: {
+  appName: "DirectChat Global",
+  splashSubtitle: "Gestione clienti professionale",
+  topTitle: "DirectChat Global",
+  topSubtitle: "Gestione clienti, messaggi rapidi e sistema di supporto vendite",
+  tabMessages: "Messaggi",
+  tabNumbers: "Numeri",
+  tabCustomers: "Clienti",
+  tabFeedback: "Feedback",
+  senderTitle: "Avvio messaggio",
+  senderSub: "Inserisci un numero, scrivi un messaggio, crea un link o apri direttamente l’app di messaggistica.",
+  phoneLabel: "Numero di telefono",
+  phonePlaceholder: "0555 xxx xx xx oppure 90555xxxxxxx",
+  customerNameLabel: "Nome cliente",
+  customerNamePlaceholder: "Es: Mario Rossi",
+  messageLabel: "Messaggio",
+  messagePlaceholder: "Scrivi il tuo messaggio...",
+  sendBtn: "Invia",
+  generateLinkBtn: "Crea link",
+  copyLinkBtn: "Copia link",
+  clearLinkBtn: "Cancella link",
+  saveNumberBtn: "Salva numero",
+  loadSelectedCustomerBtn: "Carica cliente selezionato",
+  readyText: "Pronto.",
+  qrTitle: "Generatore QR 🎬",
+  qrSub: "Crea un codice QR dal numero e dal messaggio. Si sblocca guardando una pubblicità.",
+  generateQrBtn: "Crea QR",
+  clearQrBtn: "Cancella QR",
+  numbersTitle: "Elenco numeri",
+  numbersSub: "Qui compaiono i numeri salvati.",
+  exportCsvBtn: "Esporta CSV 🎬",
+  clearNumbersBtn: "Cancella numeri",
+  customersTitle: "Sistema clienti",
+  customersSub: "Aggiungi, cerca, seleziona clienti e spostali nella casella del messaggio.",
+  noteLabel: "Nota",
+  searchLabel: "Cerca",
+  custNamePlaceholder: "Nome e cognome",
+  custPhonePlaceholder: "0555 xxx xx xx oppure 90555xxxxxxx",
+  custNotePlaceholder: "Es: Ordina spesso",
+  customerSearchPlaceholder: "Cerca per nome o telefono...",
+  saveCustomerBtn: "Salva cliente",
+  updateCustomerBtn: "Salva modifiche",
+  clearFormBtn: "Pulisci modulo",
+  exportCustomersBtn: "Esporta clienti 🎬",
+  noCustomersToExport: "Nessun cliente da esportare.",
+  customersCsvFileName: "clienti.csv",
+  featureCustomerExport: "Esportazione clienti",
+  customerReady: "Sistema clienti pronto.",
+  feedbackTitle: "Feedback",
+  feedbackSub: "Salva la tua opinione sull'app. I feedback vengono salvati sul dispositivo.",
+  feedbackNameLabel: "Nome e cognome",
+  feedbackContactLabel: "Contatto",
+  feedbackMessageLabel: "Messaggio di feedback",
+  feedbackNamePlaceholder: "Inserisci il tuo nome",
+  feedbackContactPlaceholder: "Telefono o e-mail",
+  feedbackMessagePlaceholder: "Scrivi suggerimento, segnalazione errore o messaggio di soddisfazione...",
+  saveFeedbackBtn: "Salva feedback",
+  sendFeedbackBtn: "Invia via e-mail",
+  clearFeedbackBtn: "Cancella feedback",
+  feedbackReady: "Area feedback pronta.",
+  infoPanelTitle: "Pannello informazioni",
+  totalNumbersLabel: "Totale numeri",
+  totalCustomersLabel: "Totale clienti",
+  contactTitle: "Servizio professionale di software e app per aziende",
+  contactSub: "Strumenti di messaggistica, gestione clienti, app mobili personalizzate e soluzioni digitali per il tuo lavoro.",
+  contactPhone: "Contatto: 05452618709",
+  contactEmail: "E-mail: pekcanmami@gmail.com",
+  footerNote: "Sviluppatore: Muhammet Pekcan — Licenza MIT (open source).",
+    supportSummary: "❤️ Supporta / Informazioni",
+    supportFreeText: "DirectChat Global è completamente gratuito.",
+    supportHelpText: "Se l’app ti piace, puoi supportare lo sviluppatore condividendola, lasciando una valutazione e una recensione nello store o inviando un feedback.",
+    supportFutureText: "Presto verrà aggiunta una pagina ufficiale con le altre app dello sviluppatore.",
+    supportThanksText: "Grazie ❤️",
+    platformDisclaimer: "Questa app non è ufficialmente affiliata ad alcuna piattaforma di messaggistica.",
+  noNumberYet: "Nessun numero salvato.",
+  unnamed: "Senza nome",
+  useBtn: "Usa",
+  deleteBtn: "Elimina",
+  numberMoved: "Numero spostato nell'area messaggio.",
+  clearNumbersConfirm: "Eliminare tutti i numeri?",
+  enterNumberFirst: "Inserisci prima un numero di telefono.",
+  missingPhone: "Numero di telefono mancante.",
+  messageAppOpening: "Apertura dell'app messaggi...",
+  saveNumberNeed: "Inserisci un numero da salvare.",
+  numberSaved: "Numero salvato.",
+  needNamePhone: "Nome e telefono sono obbligatori.",
+  customerSaved: "Cliente salvato.",
+  noCustomerFound: "Cliente non trovato.",
+  noNote: "Nessuna nota",
+  editBtn: "Modifica",
+  selectBtn: "Seleziona",
+  toMessageBoxBtn: "Nella casella messaggio",
+  editModeOpen: "Modalità modifica attiva.",
+  chooseCustomerFirst: "Seleziona prima un cliente da modificare.",
+  customerUpdated: "Cliente aggiornato.",
+  customerDeleted: "Cliente eliminato.",
+  customerSelected: "{name} selezionato.",
+  noSelectedCustomer: "Nessun cliente selezionato.",
+  selectedCustomerNotFound: "Cliente selezionato non trovato.",
+  selectedCustomerLoaded: "Cliente selezionato caricato nell'area messaggio.",
+  customerMoved: "Cliente spostato nell'area messaggio.",
+  feedbackSaved: "Feedback salvato.",
+  feedbackNeedMessage: "Il messaggio di feedback è obbligatorio.",
+  feedbackNone: "Nessun feedback.",
+  feedbackClearConfirm: "Eliminare tutti i feedback?",
+  feedbackCleared: "Feedback eliminati.",
+  feedbackSentMail: "Apertura schermata e-mail...",
+  feedbackMailSubject: "Feedback DirectChat",
+  feedbackCardNoName: "Anonimo",
+  feedbackContactEmpty: "Nessun contatto",
+  generatedLinkTitle: "Link generato:",
+  linkCopied: "Link copiato.",
+  copyFailed: "Copia non riuscita.",
+  createLinkOrPhone: "Crea prima un link oppure inserisci un numero.",
+  qrNeedPhone: "Inserisci prima un numero per il QR.",
+  qrReady: "Codice QR pronto.",
+  qrFailed: "Impossibile caricare il QR.",
+  qrCreated: "Codice QR creato.",
+  qrCleared: "Area QR pulita.",
+  noNumbersToExport: "Nessun numero da esportare.",
+  csvFileName: "numeri.csv",
+  featureQr: "Codice QR",
+    templateAppliedText: "Il messaggio pronto \"{title}\" è stato aggiunto."
+},
+zh: {
+  appName: "DirectChat Global",
+  splashSubtitle: "专业客户管理",
+  topTitle: "DirectChat Global",
+  topSubtitle: "专业客户管理、快速消息和销售支持系统",
+  tabMessages: "消息",
+  tabNumbers: "号码",
+  tabCustomers: "客户",
+  tabFeedback: "反馈",
+
+  senderTitle: "消息启动器",
+  senderSub: "输入号码，编写消息，生成链接或直接打开消息应用。",
+  phoneLabel: "电话号码",
+  phonePlaceholder: "0555 xxx xx xx 或 90555xxxxxxx",
+  customerNameLabel: "客户姓名",
+  customerNamePlaceholder: "例如：张伟",
+  messageLabel: "消息",
+  messagePlaceholder: "请输入消息...",
+
+  sendBtn: "发送",
+  generateLinkBtn: "生成链接",
+  copyLinkBtn: "复制链接",
+  clearLinkBtn: "清除链接",
+  saveNumberBtn: "保存号码",
+  loadSelectedCustomerBtn: "加载选中客户",
+
+  readyText: "准备就绪。",
+
+  qrTitle: "QR码生成器 🔒",
+  qrSub: "根据号码和消息生成QR码。此为观看广告后解锁。",
+  generateQrBtn: "生成QR码",
+  clearQrBtn: "清除QR",
+
+  numbersTitle: "号码列表",
+  numbersSub: "已保存的号码将在此显示。",
+  exportCsvBtn: "导出CSV 🔒",
+  clearNumbersBtn: "清除号码",
+
+  customersTitle: "客户管理系统",
+  customersSub: "添加、搜索、选择客户并发送到消息框。",
+  noteLabel: "备注",
+  searchLabel: "搜索",
+  custNamePlaceholder: "姓名",
+  custPhonePlaceholder: "0555 xxx xx xx 或 90555xxxxxxx",
+  custNotePlaceholder: "例如：经常下单",
+  customerSearchPlaceholder: "按姓名或电话搜索...",
+  saveCustomerBtn: "保存客户",
+  updateCustomerBtn: "保存修改",
+  clearFormBtn: "清除表单",
+  exportCustomersBtn: "导出客户 🎬",
+  noCustomersToExport: "没有可导出的客户。",
+  customersCsvFileName: "customers.csv",
+  featureCustomerExport: "客户导出",
+  customerReady: "客户系统已准备就绪。",
+
+  feedbackTitle: "反馈",
+  feedbackSub: "保存您对应用的意见。反馈存储在设备上。",
+  feedbackNameLabel: "姓名",
+  feedbackContactLabel: "联系方式",
+  feedbackMessageLabel: "反馈内容",
+  feedbackNamePlaceholder: "请输入姓名",
+  feedbackContactPlaceholder: "电话或邮箱",
+  feedbackMessagePlaceholder: "请输入建议、问题或评价...",
+  saveFeedbackBtn: "保存反馈",
+  sendFeedbackBtn: "通过邮件发送",
+  clearFeedbackBtn: "清除反馈",
+  feedbackReady: "反馈区域已准备好。",
+
+  infoPanelTitle: "信息面板",
+
+
+  totalNumbersLabel: "号码总数",
+  totalCustomersLabel: "客户总数",
+
+  contactTitle: "企业专业软件服务",
+  contactSub: "提供消息工具、客户管理和定制解决方案。",
+  contactPhone: "联系方式: 05452618709",
+  contactEmail: "邮箱: pekcanmami@gmail.com",
+
+  footerNote: "开发者: Muhammet Pekcan — MIT 许可证（开源）",
+    supportSummary: "❤️ 支持 / 关于",
+    supportFreeText: "DirectChat Global 完全免费。",
+    supportHelpText: "如果你喜欢这个应用，可以通过分享应用、在商店评分和评论，或发送反馈来支持开发者。",
+    supportFutureText: "即将添加介绍开发者其他应用的官方页面。",
+    supportThanksText: "谢谢 ❤️",
+    platformDisclaimer: "本应用与任何消息平台均无官方关联。",
+
+  noNumberYet: "暂无号码。",
+  unnamed: "未命名",
+  useBtn: "使用",
+  deleteBtn: "删除",
+  numberMoved: "号码已移动到消息区域。",
+  clearNumbersConfirm: "是否删除所有号码？",
+  enterNumberFirst: "请先输入电话号码。",
+  missingPhone: "缺少电话号码。",
+  messageAppOpening: "正在打开应用...",
+  saveNumberNeed: "请输入号码。",
+  numberSaved: "号码已保存。",
+  needNamePhone: "姓名和电话必填。",
+  customerSaved: "客户已保存。",
+  noCustomerFound: "未找到客户。",
+  noNote: "无备注",
+  editBtn: "编辑",
+  selectBtn: "选择",
+  toMessageBoxBtn: "发送到消息框",
+  editModeOpen: "编辑模式已开启。",
+  chooseCustomerFirst: "请先选择客户。",
+  customerUpdated: "客户已更新。",
+  customerDeleted: "客户已删除。",
+  customerSelected: "已选择 {name}",
+  noSelectedCustomer: "未选择客户。",
+  selectedCustomerNotFound: "未找到客户。",
+  selectedCustomerLoaded: "客户已加载到消息框。",
+  customerMoved: "客户已移动。",
+
+  feedbackSaved: "反馈已保存。",
+  feedbackNeedMessage: "请输入反馈内容。",
+  feedbackNone: "暂无反馈。",
+  feedbackClearConfirm: "是否清除所有反馈？",
+  feedbackCleared: "反馈已清除。",
+  feedbackSentMail: "正在打开邮箱...",
+  feedbackMailSubject: "DirectChat反馈",
+  feedbackCardNoName: "匿名",
+  feedbackContactEmpty: "无联系方式",
+
+  generatedLinkTitle: "生成的链接：",
+  linkCopied: "链接已复制。",
+  copyFailed: "复制失败。",
+  createLinkOrPhone: "请先生成链接或输入号码。",
+  qrNeedPhone: "请先输入号码。",
+  qrReady: "QR码已准备好。",
+  qrFailed: "QR加载失败。",
+  qrCreated: "QR已生成。",
+  qrCleared: "QR已清除。",
+  noNumbersToExport: "没有可导出的号码。",
+  csvFileName: "numbers.csv",
+  featureQr: "QR码",
+    templateAppliedText: "已添加预设消息：{title}。"
+},
+ko: {
+  appName: "DirectChat Global",
+  splashSubtitle: "전문 고객 관리",
+  topTitle: "DirectChat Global",
+  topSubtitle: "전문 고객 관리, 빠른 메시지 전송 및 판매 지원 시스템",
+  tabMessages: "메시지",
+  tabNumbers: "번호",
+  tabCustomers: "고객",
+  tabFeedback: "피드백",
+
+  senderTitle: "메시지 실행기",
+  senderSub: "번호를 입력하고 메시지를 작성하거나 링크를 생성하거나 메시지 앱을 바로 여세요.",
+  phoneLabel: "전화번호",
+  phonePlaceholder: "0555 xxx xx xx 또는 90555xxxxxxx",
+  customerNameLabel: "고객 이름",
+  customerNamePlaceholder: "예: 홍길동",
+  messageLabel: "메시지",
+  messagePlaceholder: "메시지를 입력하세요...",
+
+  sendBtn: "보내기",
+  generateLinkBtn: "링크 생성",
+  copyLinkBtn: "링크 복사",
+  clearLinkBtn: "링크 지우기",
+  saveNumberBtn: "번호 저장",
+  loadSelectedCustomerBtn: "선택한 고객 불러오기",
+
+  readyText: "준비됨.",
+
+  qrTitle: "QR 코드 생성기 🎬",
+  qrSub: "번호와 메시지로 QR 코드를 생성합니다. 광고를 시청하면 열립니다.",
+  generateQrBtn: "QR 코드 생성",
+  clearQrBtn: "QR 지우기",
+
+  numbersTitle: "번호 목록",
+  numbersSub: "저장한 번호가 여기에 표시됩니다.",
+  exportCsvBtn: "CSV 내보내기 🎬",
+  clearNumbersBtn: "번호 지우기",
+
+  customersTitle: "고객 등록 시스템",
+  customersSub: "고객을 추가하고 검색하고 선택해서 메시지 입력칸으로 보낼 수 있습니다.",
+  noteLabel: "메모",
+  searchLabel: "검색",
+  custNamePlaceholder: "이름 성",
+  custPhonePlaceholder: "0555 xxx xx xx 또는 90555xxxxxxx",
+  custNotePlaceholder: "예: 자주 주문함",
+  customerSearchPlaceholder: "이름 또는 전화번호 검색...",
+  saveCustomerBtn: "고객 저장",
+  updateCustomerBtn: "수정사항 저장",
+  clearFormBtn: "양식 지우기",
+  exportCustomersBtn: "고객 내보내기 🎬",
+  noCustomersToExport: "내보낼 고객이 없습니다.",
+  customersCsvFileName: "customers.csv",
+  featureCustomerExport: "고객 내보내기",
+  customerReady: "고객 시스템이 준비되었습니다.",
+
+  feedbackTitle: "피드백",
+  feedbackSub: "앱에 대한 의견을 저장하세요. 피드백은 기기에 저장됩니다.",
+  feedbackNameLabel: "이름",
+  feedbackContactLabel: "연락처",
+  feedbackMessageLabel: "피드백 메시지",
+  feedbackNamePlaceholder: "이름을 입력하세요",
+  feedbackContactPlaceholder: "전화번호 또는 이메일",
+  feedbackMessagePlaceholder: "제안, 오류 신고 또는 만족 메시지를 입력하세요...",
+  saveFeedbackBtn: "피드백 저장",
+  sendFeedbackBtn: "이메일로 보내기",
+  clearFeedbackBtn: "피드백 지우기",
+  feedbackReady: "피드백 영역이 준비되었습니다.",
+
+  infoPanelTitle: "정보 패널",
+
+
+  totalNumbersLabel: "총 번호 수",
+  totalCustomersLabel: "총 고객 수",
+
+  contactTitle: "기업용 전문 앱 및 소프트웨어 서비스",
+  contactSub: "메시지 도구, 고객 관리, 맞춤형 모바일 앱 및 비즈니스에 맞는 디지털 솔루션을 제공합니다.",
+  contactPhone: "연락처: 05452618709",
+  contactEmail: "이메일: pekcanmami@gmail.com",
+
+  footerNote: "개발자: Muhammet Pekcan — MIT 라이선스 (오픈 소스)",
+    supportSummary: "❤️ 지원 / 정보",
+    supportFreeText: "DirectChat Global은 완전히 무료입니다.",
+    supportHelpText: "앱이 마음에 드신다면 공유, 스토어 평점과 리뷰, 피드백 전송으로 개발자를 응원할 수 있습니다.",
+    supportFutureText: "개발자의 다른 앱을 소개하는 공식 페이지가 곧 추가될 예정입니다.",
+    supportThanksText: "감사합니다 ❤️",
+    platformDisclaimer: "이 앱은 어떠한 메시징 플랫폼과도 공식적으로 제휴되어 있지 않습니다.",
+
+  noNumberYet: "아직 저장된 번호가 없습니다.",
+  unnamed: "이름 없음",
+  useBtn: "사용",
+  deleteBtn: "삭제",
+  numberMoved: "번호가 메시지 영역으로 이동되었습니다.",
+  clearNumbersConfirm: "모든 번호를 삭제하시겠습니까?",
+  enterNumberFirst: "먼저 전화번호를 입력하세요.",
+  missingPhone: "전화번호가 없습니다.",
+  messageAppOpening: "메시지 앱을 여는 중...",
+  saveNumberNeed: "저장하려면 번호를 입력하세요.",
+  numberSaved: "번호가 저장되었습니다.",
+  needNamePhone: "이름과 전화번호는 필수입니다.",
+  customerSaved: "고객이 저장되었습니다.",
+  noCustomerFound: "고객을 찾을 수 없습니다.",
+  noNote: "메모 없음",
+  editBtn: "수정",
+  selectBtn: "선택",
+  toMessageBoxBtn: "메시지 상자로",
+  editModeOpen: "수정 모드가 활성화되었습니다.",
+  chooseCustomerFirst: "먼저 수정할 고객을 선택하세요.",
+  customerUpdated: "고객 정보가 업데이트되었습니다.",
+  customerDeleted: "고객이 삭제되었습니다.",
+  customerSelected: "{name} 님이 선택되었습니다.",
+  noSelectedCustomer: "선택된 고객이 없습니다.",
+  selectedCustomerNotFound: "선택한 고객을 찾을 수 없습니다.",
+  selectedCustomerLoaded: "선택한 고객이 메시지 영역으로 불러와졌습니다.",
+  customerMoved: "고객이 메시지 영역으로 이동되었습니다.",
+
+  feedbackSaved: "피드백이 저장되었습니다.",
+  feedbackNeedMessage: "피드백 메시지가 필요합니다.",
+  feedbackNone: "아직 피드백이 없습니다.",
+  feedbackClearConfirm: "모든 피드백을 삭제하시겠습니까?",
+  feedbackCleared: "피드백이 삭제되었습니다.",
+  feedbackSentMail: "이메일 화면을 여는 중...",
+  feedbackMailSubject: "DirectChat 피드백",
+  feedbackCardNoName: "익명",
+  feedbackContactEmpty: "연락처 없음",
+
+  generatedLinkTitle: "생성된 링크:",
+  linkCopied: "링크가 복사되었습니다.",
+  copyFailed: "복사에 실패했습니다.",
+  createLinkOrPhone: "먼저 링크를 생성하거나 전화번호를 입력하세요.",
+  qrNeedPhone: "QR 생성을 위해 먼저 전화번호를 입력하세요.",
+  qrReady: "QR 코드가 준비되었습니다.",
+  qrFailed: "QR 코드를 불러올 수 없습니다.",
+  qrCreated: "QR 코드가 생성되었습니다.",
+  qrCleared: "QR 영역이 지워졌습니다.",
+  noNumbersToExport: "내보낼 번호가 없습니다.",
+  csvFileName: "numbers.csv",
+  featureQr: "QR 코드",
+    templateAppliedText: "준비된 메시지 \"{title}\"가 추가되었습니다."
+},
+ar: {
+  appName: "DirectChat Global",
+  splashSubtitle: "إدارة العملاء الاحترافية",
+  topTitle: "DirectChat Global",
+  topSubtitle: "نظام احترافي لإدارة العملاء والرسائل السريعة ودعم المبيعات",
+  tabMessages: "الرسائل",
+  tabNumbers: "الأرقام",
+  tabCustomers: "العملاء",
+  tabFeedback: "الملاحظات",
+
+  senderTitle: "مرسل واتساب",
+  senderSub: "أدخل رقمًا واكتب رسالة وأنشئ رابطًا أو افتح واتساب مباشرة.",
+  phoneLabel: "رقم الهاتف",
+  phonePlaceholder: "0555 xxx xx xx أو 90555xxxxxxx",
+  customerNameLabel: "اسم العميل",
+  customerNamePlaceholder: "مثال: أحمد محمد",
+  messageLabel: "الرسالة",
+  messagePlaceholder: "اكتب رسالتك...",
+
+  sendBtn: "إرسال",
+  generateLinkBtn: "إنشاء رابط",
+  copyLinkBtn: "نسخ الرابط",
+  clearLinkBtn: "مسح الرابط",
+  saveNumberBtn: "حفظ الرقم",
+  loadSelectedCustomerBtn: "تحميل العميل المحدد",
+
+  readyText: "جاهز.",
+
+  qrTitle: "منشئ رمز QR 🔒",
+  qrSub: "ينشئ رمز QR بناءً على الرقم والرسالة. هذه تُفتح بعد مشاهدة إعلان.",
+  generateQrBtn: "إنشاء QR",
+  clearQrBtn: "مسح QR",
+
+  numbersTitle: "قائمة الأرقام",
+  numbersSub: "ستظهر الأرقام المحفوظة هنا.",
+  exportCsvBtn: "تصدير CSV 🎬",
+  clearNumbersBtn: "حذف الأرقام",
+
+  customersTitle: "نظام تسجيل العملاء",
+  customersSub: "أضف العملاء وابحث عنهم وحددهم وانقلهم إلى مربع الرسالة.",
+  noteLabel: "ملاحظة",
+  searchLabel: "بحث",
+  custNamePlaceholder: "الاسم الكامل",
+  custPhonePlaceholder: "0555 xxx xx xx أو 90555xxxxxxx",
+  custNotePlaceholder: "مثال: يطلب كثيرًا",
+  customerSearchPlaceholder: "ابحث بالاسم أو الهاتف...",
+  saveCustomerBtn: "حفظ العميل",
+  updateCustomerBtn: "حفظ التعديل",
+  clearFormBtn: "مسح النموذج",
+  exportCustomersBtn: "تصدير العملاء 🎬",
+  noCustomersToExport: "لا يوجد عملاء للتصدير.",
+  customersCsvFileName: "customers.csv",
+  featureCustomerExport: "تصدير العملاء",
+  customerReady: "نظام العملاء جاهز.",
+
+  feedbackTitle: "الملاحظات",
+  feedbackSub: "احفظ رأيك حول التطبيق. يتم حفظ الملاحظات على الجهاز.",
+  feedbackNameLabel: "الاسم الكامل",
+  feedbackContactLabel: "معلومات التواصل",
+  feedbackMessageLabel: "رسالة الملاحظات",
+  feedbackNamePlaceholder: "اكتب اسمك",
+  feedbackContactPlaceholder: "الهاتف أو البريد الإلكتروني",
+  feedbackMessagePlaceholder: "اكتب اقتراحك أو بلاغ الخطأ أو رسالة الرضا...",
+  saveFeedbackBtn: "حفظ الملاحظة",
+  sendFeedbackBtn: "إرسال بالبريد",
+  clearFeedbackBtn: "حذف الملاحظات",
+  feedbackReady: "قسم الملاحظات جاهز.",
+
+  infoPanelTitle: "لوحة المعلومات",
+
+
+  totalNumbersLabel: "إجمالي الأرقام",
+  totalCustomersLabel: "إجمالي العملاء",
+
+  contactTitle: "خدمة تطبيقات وبرمجيات احترافية للشركات",
+  contactSub: "أدوات مراسلة وإدارة عملاء وتطبيقات مخصصة وحلول رقمية مناسبة لعملك.",
+  contactPhone: "التواصل: 05452618709",
+  contactEmail: "البريد الإلكتروني: pekcanmami@gmail.com",
+
+  footerNote: "المطور: Muhammet Pekcan — رخصة MIT (مفتوح المصدر)",
+    supportSummary: "❤️ الدعم / حول التطبيق",
+    supportFreeText: "DirectChat Global مجاني بالكامل.",
+    supportHelpText: "إذا أعجبك التطبيق، يمكنك دعم المطوّر بمشاركته أو تقييمه وكتابة مراجعة في المتجر أو إرسال ملاحظاتك.",
+    supportFutureText: "سيتم قريبًا إضافة صفحة رسمية تعرض تطبيقات المطوّر الأخرى.",
+    supportThanksText: "شكرًا لك ❤️",
+    platformDisclaimer: "هذا التطبيق غير مرتبط رسميًا بأي منصة مراسلة.",
+
+  noNumberYet: "لا يوجد رقم محفوظ بعد.",
+  unnamed: "بدون اسم",
+  useBtn: "استخدام",
+  deleteBtn: "حذف",
+  numberMoved: "تم نقل الرقم إلى حقل الرسالة.",
+  clearNumbersConfirm: "هل تريد حذف جميع الأرقام؟",
+  enterNumberFirst: "أدخل رقم الهاتف أولاً.",
+  missingPhone: "رقم الهاتف مفقود.",
+  messageAppOpening: "جارٍ فتح تطبيق الرسائل...",
+  saveNumberNeed: "أدخل رقمًا للحفظ.",
+  numberSaved: "تم حفظ الرقم.",
+  needNamePhone: "الاسم ورقم الهاتف مطلوبان.",
+  customerSaved: "تم حفظ العميل.",
+  noCustomerFound: "لم يتم العثور على العميل.",
+  noNote: "لا توجد ملاحظة",
+  editBtn: "تعديل",
+  selectBtn: "تحديد",
+  toMessageBoxBtn: "إلى مربع الرسالة",
+  editModeOpen: "وضع التعديل مفعل.",
+  chooseCustomerFirst: "اختر عميلًا للتعديل أولاً.",
+  customerUpdated: "تم تحديث معلومات العميل.",
+  customerDeleted: "تم حذف العميل.",
+  customerSelected: "تم تحديد {name}.",
+  noSelectedCustomer: "لا يوجد عميل محدد.",
+  selectedCustomerNotFound: "لم يتم العثور على العميل المحدد.",
+  selectedCustomerLoaded: "تم تحميل العميل المحدد إلى حقل الرسالة.",
+  customerMoved: "تم نقل العميل إلى حقل الرسالة.",
+
+  feedbackSaved: "تم حفظ الملاحظة.",
+  feedbackNeedMessage: "رسالة الملاحظة مطلوبة.",
+  feedbackNone: "لا توجد ملاحظات بعد.",
+  feedbackClearConfirm: "هل تريد حذف جميع الملاحظات؟",
+  feedbackCleared: "تم حذف الملاحظات.",
+  feedbackSentMail: "جارٍ فتح شاشة البريد الإلكتروني...",
+  feedbackMailSubject: "ملاحظات DirectChat",
+  feedbackCardNoName: "مجهول",
+  feedbackContactEmpty: "لا توجد معلومات تواصل",
+
+  generatedLinkTitle: "الرابط الناتج:",
+  linkCopied: "تم نسخ الرابط.",
+  copyFailed: "فشل النسخ.",
+  createLinkOrPhone: "أنشئ رابطًا أولاً أو أدخل رقم هاتف.",
+  qrNeedPhone: "أدخل رقم هاتف أولاً لإنشاء QR.",
+  qrReady: "رمز QR جاهز.",
+  qrFailed: "تعذر تحميل رمز QR.",
+  qrCreated: "تم إنشاء رمز QR.",
+  qrCleared: "تم مسح منطقة QR.",
+  noNumbersToExport: "لا توجد أرقام للتصدير.",
+  csvFileName: "numbers.csv",
+  featureQr: "رمز QR",
+    templateAppliedText: "تمت إضافة الرسالة الجاهزة \"{title}\"."
+}
+};
+    ["de", "fr", "es", "it", "zh", "ko", "ar"].forEach(lang => {
+  if (!translations[lang] || Object.keys(translations[lang]).length === 0) {
+    translations[lang] = { ...translations.en };
+ }
+});
+    const EXTRA_TRANSLATIONS = {
+      "tr": {
+            "topSubtitle": "Tek panelden müşterine 4 farklı iletişim yoluyla ulaş.",
+            "topSubtitle2": "Mesajını bir kez hazırla, gönder butonuna bas, müşterine en uygun kanaldan hızlıca ulaş. Daha az uğraş, daha hızlı dönüş.",
+            "senderSub": "Mesajını yaz, gönder tuşuna bas ve müşterine en uygun kanaldan anında ulaş.",
+            "toolStatusBadge": "🚀 ÇOK KANALLI ERİŞİM",
+            "freeToolsTitle": "Tek Mesaj - Çoklu Erişim",
+            "freeToolsSub": "Müşteriye ulaşma sürecini tek panelde hızlandır.",
+            "toolStatusList": "🚀 Tek mesajla birden fazla kanala gönder<br>⚡ Daha hızlı geri dönüş al<br>🛡️ Müşteri kaçırma riskini azalt<br>📈 Satış dönüşünü artır",
+            "toolAdNote": "Tek mesaj → daha fazla erişim → daha fazla satış"
+      },
+      "en": {
+            "topSubtitle": "Reach your customer through 4 communication paths from one panel.",
+            "topSubtitle2": "Prepare your message once, tap Send, and reach your customer through the most suitable channel. Less effort, faster response.",
+            "senderSub": "Write your message, tap Send, and reach your customer instantly through the most suitable channel.",
+            "toolStatusBadge": "🚀 MULTI-CHANNEL REACH",
+            "freeToolsTitle": "One Message - Multi Reach",
+            "freeToolsSub": "Speed up customer outreach from one panel.",
+            "toolStatusList": "🚀 Send one message through multiple channels<br>⚡ Get faster responses<br>🛡️ Reduce missed-customer risk<br>📈 Improve sales conversion",
+            "toolAdNote": "One message → more reach → more sales"
+      },
+      "de": {
+            "topSubtitle": "Erreichen Sie Kunden über 4 Kommunikationswege aus einem Panel.",
+            "topSubtitle2": "Bereiten Sie die Nachricht einmal vor, tippen Sie auf Senden und erreichen Sie den Kunden über den passenden Kanal. Weniger Aufwand, schnellere Rückmeldung.",
+            "senderSub": "Schreiben Sie Ihre Nachricht, tippen Sie auf Senden und erreichen Sie den Kunden sofort über den passenden Kanal.",
+            "toolStatusBadge": "🚀 MEHRKANAL-REICHWEITE",
+            "freeToolsTitle": "Eine Nachricht - Mehr Reichweite",
+            "freeToolsSub": "Beschleunigen Sie die Kundenansprache aus einem Panel.",
+            "toolStatusList": "🚀 Eine Nachricht über mehrere Kanäle senden<br>⚡ Schnellere Rückmeldungen erhalten<br>🛡️ Risiko verpasster Kunden reduzieren<br>📈 Verkaufsumwandlung verbessern",
+            "toolAdNote": "Eine Nachricht → mehr Reichweite → mehr Verkäufe"
+      },
+      "fr": {
+            "topSubtitle": "Contactez votre client par 4 moyens de communication depuis un seul panneau.",
+            "topSubtitle2": "Préparez votre message une seule fois, appuyez sur Envoyer et contactez votre client par le canal le plus adapté. Moins d’effort, réponse plus rapide.",
+            "senderSub": "Écrivez votre message, appuyez sur Envoyer et contactez votre client instantanément par le canal le plus adapté.",
+            "toolStatusBadge": "🚀 PORTÉE MULTICANAL",
+            "freeToolsTitle": "Un message - Portée multiple",
+            "freeToolsSub": "Accélérez la prise de contact client depuis un seul panneau.",
+            "toolStatusList": "🚀 Envoyer un message via plusieurs canaux<br>⚡ Obtenir des réponses plus rapides<br>🛡️ Réduire le risque de perdre un client<br>📈 Améliorer la conversion commerciale",
+            "toolAdNote": "Un message → plus de portée → plus de ventes"
+      },
+      "es": {
+            "topSubtitle": "Llega a tu cliente por 4 vías de comunicación desde un solo panel.",
+            "topSubtitle2": "Prepara tu mensaje una vez, pulsa Enviar y llega a tu cliente por el canal más adecuado. Menos esfuerzo, respuesta más rápida.",
+            "senderSub": "Escribe tu mensaje, pulsa Enviar y llega al cliente al instante por el canal más adecuado.",
+            "toolStatusBadge": "🚀 ALCANCE MULTICANAL",
+            "freeToolsTitle": "Un mensaje - Alcance múltiple",
+            "freeToolsSub": "Acelera el contacto con clientes desde un solo panel.",
+            "toolStatusList": "🚀 Enviar un mensaje por varios canales<br>⚡ Obtener respuestas más rápidas<br>🛡️ Reducir el riesgo de perder clientes<br>📈 Mejorar la conversión de ventas",
+            "toolAdNote": "Un mensaje → más alcance → más ventas"
+      },
+      "it": {
+            "topSubtitle": "Raggiungi il cliente con 4 vie di comunicazione da un unico pannello.",
+            "topSubtitle2": "Prepara il messaggio una volta, premi Invia e raggiungi il cliente dal canale più adatto. Meno fatica, risposta più veloce.",
+            "senderSub": "Scrivi il messaggio, premi Invia e raggiungi subito il cliente dal canale più adatto.",
+            "toolStatusBadge": "🚀 COPERTURA MULTICANALE",
+            "freeToolsTitle": "Un messaggio - Più copertura",
+            "freeToolsSub": "Accelera il contatto con i clienti da un unico pannello.",
+            "toolStatusList": "🚀 Invia un messaggio su più canali<br>⚡ Ottieni risposte più rapide<br>🛡️ Riduci il rischio di perdere clienti<br>📈 Migliora la conversione vendite",
+            "toolAdNote": "Un messaggio → più copertura → più vendite"
+      },
+      "zh": {
+            "topSubtitle": "从一个面板通过 4 种沟通方式联系客户。",
+            "topSubtitle2": "只需准备一次消息，点击发送，就能通过最合适的渠道联系客户。更少操作，更快回复。",
+            "senderSub": "写好消息，点击发送，通过最合适的渠道立即联系客户。",
+            "toolStatusBadge": "🚀 多渠道触达",
+            "freeToolsTitle": "一条消息 - 多重触达",
+            "freeToolsSub": "从一个面板加快客户联系流程。",
+            "toolStatusList": "🚀 通过多个渠道发送一条消息<br>⚡ 获得更快回复<br>🛡️ 降低客户流失风险<br>📈 提升销售转化",
+            "toolAdNote": "一条消息 → 更多触达 → 更多销售"
+      },
+      "ko": {
+            "topSubtitle": "하나의 패널에서 4가지 연락 경로로 고객에게 도달하세요.",
+            "topSubtitle2": "메시지를 한 번 준비하고 보내기를 누르세요. 가장 알맞은 채널로 고객에게 빠르게 도달합니다. 적은 노력, 빠른 응답.",
+            "senderSub": "메시지를 작성하고 보내기를 눌러 가장 알맞은 채널로 고객에게 즉시 도달하세요.",
+            "toolStatusBadge": "🚀 다중 채널 도달",
+            "freeToolsTitle": "하나의 메시지 - 다중 도달",
+            "freeToolsSub": "하나의 패널에서 고객 연락을 더 빠르게 진행하세요.",
+            "toolStatusList": "🚀 하나의 메시지를 여러 채널로 보내기<br>⚡ 더 빠른 응답 받기<br>🛡️ 고객을 놓칠 위험 줄이기<br>📈 판매 전환 향상",
+            "toolAdNote": "하나의 메시지 → 더 많은 도달 → 더 많은 판매"
+      },
+      "ar": {
+            "topSubtitle": "تواصل مع عميلك عبر 4 طرق اتصال من لوحة واحدة.",
+            "topSubtitle2": "جهّز رسالتك مرة واحدة، اضغط إرسال، وتواصل مع عميلك عبر القناة الأنسب. جهد أقل ورد أسرع.",
+            "senderSub": "اكتب رسالتك واضغط إرسال وتواصل مع عميلك فوراً عبر القناة الأنسب.",
+            "toolStatusBadge": "🚀 وصول متعدد القنوات",
+            "freeToolsTitle": "رسالة واحدة - وصول متعدد",
+            "freeToolsSub": "سرّع التواصل مع العملاء من لوحة واحدة.",
+            "toolStatusList": "🚀 إرسال رسالة واحدة عبر عدة قنوات<br>⚡ الحصول على رد أسرع<br>🛡️ تقليل خطر فقدان العميل<br>📈 تحسين تحويل المبيعات",
+            "toolAdNote": "رسالة واحدة → وصول أكثر → مبيعات أكثر"
+      }
+};
+
+    Object.keys(EXTRA_TRANSLATIONS).forEach(function (lang) {
+      translations[lang] = Object.assign(translations[lang] || {}, EXTRA_TRANSLATIONS[lang]);
+    });
+
+    
+    const FINAL_TRANSLATIONS_FIX = {
+      "tr": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "Global müşteri yönetim sistemi",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "Tek panelden müşterine 4 farklı iletişim yoluyla ulaş.",
+            "topSubtitle2": "Mesajını bir kez hazırla, gönder butonuna bas, müşterine en uygun kanaldan hızlıca ulaş. Daha az uğraş, daha hızlı dönüş.",
+            "tabMessages": "Mesajlar",
+            "tabNumbers": "Numaralar",
+            "tabCustomers": "Müşteriler",
+            "tabFeedback": "Geri Bildirim",
+            "senderTitle": "Mesaj Başlatıcı",
+            "senderSub": "Mesajını yaz, gönder tuşuna bas ve müşterine en uygun kanaldan anında ulaş.",
+            "templateSelectLabel": "✔ Hazır Mesaj Şablonu",
+            "contactTargetLabel": "Telefon / Kullanıcı Adı / Profil Linki",
+            "contactTargetPlaceholder": "Numara, @kullanıcı adı veya profil linki",
+            "phoneLabel": "Telefon",
+            "phonePlaceholder": "0555 xxx xx xx veya 90555xxxxxxx",
+            "customerNameLabel": "Müşteri Adı",
+            "customerNamePlaceholder": "Örn: Ahmet Yılmaz",
+            "messageLabel": "Mesaj",
+            "messagePlaceholder": "Mesajınızı yazın...",
+            "sendBtn": "Gönder",
+            "generateLinkBtn": "Link Oluştur",
+            "copyLinkBtn": "Linki Kopyala",
+            "clearLinkBtn": "Link Temizle",
+            "saveNumberBtn": "Numarayı Kaydet",
+            "loadSelectedCustomerBtn": "Seçili Müşteriyi Getir",
+            "readyText": "Hazır.",
+            "qrTitle": "QR Kod Oluşturucu",
+            "qrSub": "Numara ve mesaja göre QR kod oluşturur. Ücretsiz aktif.",
+            "generateQrBtn": "QR Kod Oluştur",
+            "clearQrBtn": "QR Temizle",
+            "numbersTitle": "Numara Listesi",
+            "numbersSub": "Kaydettiğin numaralar burada görünür.",
+            "exportCsvBtn": "CSV Dışa Aktar",
+            "clearNumbersBtn": "Numaraları Temizle",
+            "customersTitle": "Müşteri Kayıt Sistemi",
+            "customersSub": "Müşteri ekle, ara, seç, mesaj kutusuna taşı.",
+            "noteLabel": "Not",
+            "searchLabel": "Arama",
+            "custNamePlaceholder": "Ad Soyad",
+            "custPhonePlaceholder": "0555 xxx xx xx veya 90555xxxxxxx",
+            "custNotePlaceholder": "Örn: Sık sipariş verir",
+            "customerSearchPlaceholder": "İsim veya telefon ara...",
+            "saveCustomerBtn": "Müşteriyi Kaydet",
+            "updateCustomerBtn": "Düzenlemeyi Kaydet",
+            "clearFormBtn": "Formu Temizle",
+            "customerReady": "Müşteri sistemi hazır.",
+            "feedbackTitle": "Geri Bildirim",
+            "feedbackSub": "Uygulama hakkındaki görüşlerini kaydet. Geri bildirimler cihazda saklanır.",
+            "feedbackNameLabel": "Ad Soyad",
+            "feedbackContactLabel": "İletişim",
+            "feedbackMessageLabel": "Geri Bildirim Mesajı",
+            "feedbackNamePlaceholder": "Adınızı yazın",
+            "feedbackContactPlaceholder": "Telefon veya e-posta",
+            "feedbackMessagePlaceholder": "Öneri, hata bildirimi veya memnuniyet mesajınızı yazın...",
+            "saveFeedbackBtn": "Geri Bildirimi Kaydet",
+            "sendFeedbackBtn": "E-posta ile Gönder",
+            "clearFeedbackBtn": "Geri Bildirimleri Temizle",
+            "feedbackReady": "Geri bildirim alanı hazır.",
+            "infoPanelTitle": "Bilgi Paneli",
+            "toolStatusBadge": "🚀 ÇOK KANALLI ERİŞİM",
+            "freeToolsTitle": "Tek Mesaj - Çoklu Erişim",
+            "freeToolsSub": "Müşteriye ulaşma sürecini tek panelde hızlandır.",
+            "toolStatusList": "🚀 Tek mesajla birden fazla kanala gönder<br>⚡ Daha hızlı geri dönüş al<br>🛡️ Müşteri kaçırma riskini azalt<br>📈 Satış dönüşünü artır",
+            "toolAdNote": "Tek mesaj → daha fazla erişim → daha fazla satış",
+            "guideSummary": "📘 Kullanım Kılavuzu",
+            "guideStep1": "Telefon numarası, kullanıcı adı veya profil linki yaz.",
+            "guideStep2": "Hazır mesaj seç veya mesajını kendin yaz.",
+            "guideStep3": "Gönder butonuna bas.",
+            "guideStep4": "Açılan küçük menüden SMS, WhatsApp, Messenger veya Instagram seç.",
+            "guideStep5": "Messenger ve Instagram’da hazır metin kopyalanır; açılan ekrana yapıştırıp gönder.",
+            "totalNumbersLabel": "Toplam numara",
+            "totalCustomersLabel": "Toplam müşteri",
+            "contactTitle": "İşletmelere özel profesyonel uygulama ve yazılım hizmeti",
+            "contactSub": "Mesaj araçları, müşteri yönetimi, özel mobil uygulama ve işinize uygun dijital çözümler hazırlanır.",
+            "contactPhone": "İletişim: 05452618709",
+            "contactEmail": "E-posta: pekcanmami@gmail.com",
+            "platformDisclaimer": "Bu uygulama herhangi bir mesajlaşma platformu ile resmi bağlantılı değildir.",
+            "footerNote": "Geliştirici: Muhammet Pekcan — MIT Lisansı (açık kaynak).",
+            "platformModalTitle": "Mesaj Türü Seç",
+            "platformModalSub": "Göndermek istediğin mesaj kanalını seç.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Önce telefon numarası, kullanıcı adı veya profil linki gir.",
+            "invalidTargetForPlatform": "Seçilen mesaj türü için giriş uygun değil. Numara için SMS/WhatsApp, kullanıcı adı veya link için Messenger/Instagram seç.",
+            "socialMessageCopied": "Hazır mesaj kopyalandı. Açılan mesaj ekranına yapıştırıp gönderebilirsin.",
+            "socialOpening": "Mesaj ekranı açılıyor..."
+      },
+      "en": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "Global customer management system",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "Reach your customer through 4 communication paths from one panel.",
+            "topSubtitle2": "Prepare your message once, tap Send, and reach your customer through the most suitable channel. Less effort, faster response.",
+            "tabMessages": "Messages",
+            "tabNumbers": "Numbers",
+            "tabCustomers": "Customers",
+            "tabFeedback": "Feedback",
+            "senderTitle": "Message Launcher",
+            "senderSub": "Write your message, tap Send, and reach your customer instantly through the most suitable channel.",
+            "templateSelectLabel": "✔ Ready Message Template",
+            "contactTargetLabel": "Phone / Username / Profile Link",
+            "contactTargetPlaceholder": "Number, @username or profile link",
+            "phoneLabel": "Phone",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "Customer Name",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "Message",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "Send",
+            "generateLinkBtn": "Create Link",
+            "copyLinkBtn": "Copy Link",
+            "clearLinkBtn": "Clear Link",
+            "saveNumberBtn": "Save Number",
+            "loadSelectedCustomerBtn": "Load Selected Customer",
+            "readyText": "Ready.",
+            "qrTitle": "QR Code Generator",
+            "qrSub": "Creates a QR code from the number and message. Unlocked by watching an ad.",
+            "generateQrBtn": "Generate QR Code",
+            "clearQrBtn": "Clear QR",
+            "numbersTitle": "Number List",
+            "numbersSub": "Your saved numbers appear here.",
+            "exportCsvBtn": "Export CSV",
+            "clearNumbersBtn": "Clear Numbers",
+            "customersTitle": "Customer Record System",
+            "customersSub": "Add, search, select customers and move them to the message box.",
+            "noteLabel": "Note",
+            "searchLabel": "Search",
+            "custNamePlaceholder": "Full Name",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "Example: Orders frequently",
+            "customerSearchPlaceholder": "Search name or phone...",
+            "saveCustomerBtn": "Save Customer",
+            "updateCustomerBtn": "Save Changes",
+            "clearFormBtn": "Clear Form",
+            "customerReady": "Customer system is ready.",
+            "feedbackTitle": "Feedback",
+            "feedbackSub": "Save your thoughts about the app. Feedback is stored on the device.",
+            "feedbackNameLabel": "Full Name",
+            "feedbackContactLabel": "Contact",
+            "feedbackMessageLabel": "Feedback Message",
+            "feedbackNamePlaceholder": "Enter your name",
+            "feedbackContactPlaceholder": "Phone or email",
+            "feedbackMessagePlaceholder": "Write your suggestion, bug report or satisfaction message...",
+            "saveFeedbackBtn": "Save Feedback",
+            "sendFeedbackBtn": "Send by Email",
+            "clearFeedbackBtn": "Clear Feedback",
+            "feedbackReady": "Feedback area is ready.",
+            "infoPanelTitle": "Info Panel",
+            "toolStatusBadge": "🚀 MULTI-CHANNEL REACH",
+            "freeToolsTitle": "One Message - Multi Reach",
+            "freeToolsSub": "Speed up customer outreach from one panel.",
+            "toolStatusList": "🚀 Send one message through multiple channels<br>⚡ Get faster responses<br>🛡️ Reduce missed-customer risk<br>📈 Improve sales conversion",
+            "toolAdNote": "One message → more reach → more sales",
+            "guideSummary": "📘 User Guide",
+            "guideStep1": "Enter a phone number, username or profile link.",
+            "guideStep2": "Choose a ready message or write your own.",
+            "guideStep3": "Tap the Send button.",
+            "guideStep4": "Select SMS, WhatsApp, Messenger or Instagram from the small menu.",
+            "guideStep5": "For Messenger and Instagram, the ready text is copied; paste it into the opened screen and send.",
+            "totalNumbersLabel": "Total numbers",
+            "totalCustomersLabel": "Total customers",
+            "contactTitle": "Professional software and app service for businesses",
+            "contactSub": "Messaging tools, customer management, custom mobile apps and digital solutions for your business.",
+            "contactPhone": "Contact: 05452618709",
+            "contactEmail": "Email: pekcanmami@gmail.com",
+            "platformDisclaimer": "This app is not officially affiliated with any messaging platform.",
+            "footerNote": "Developer: Muhammet Pekcan — MIT License (open source).",
+            "platformModalTitle": "Choose Message Type",
+            "platformModalSub": "Select the message channel you want to use.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      },
+      "de": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "Globales Kundenverwaltungssystem",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "Erreichen Sie Kunden über 4 Kommunikationswege aus einem Panel.",
+            "topSubtitle2": "Bereiten Sie die Nachricht einmal vor, tippen Sie auf Senden und erreichen Sie den Kunden über den passenden Kanal. Weniger Aufwand, schnellere Rückmeldung.",
+            "tabMessages": "Nachrichten",
+            "tabNumbers": "Nummern",
+            "tabCustomers": "Kunden",
+            "tabFeedback": "Feedback",
+            "senderTitle": "Nachricht starten",
+            "senderSub": "Schreiben Sie Ihre Nachricht, tippen Sie auf Senden und erreichen Sie den Kunden sofort über den passenden Kanal.",
+            "templateSelectLabel": "✔ Fertige Nachrichtenvorlage",
+            "contactTargetLabel": "Telefon / Benutzername / Profillink",
+            "contactTargetPlaceholder": "Nummer, @Benutzername oder Profillink",
+            "phoneLabel": "Telefon",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "Kundenname",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "Nachricht",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "Senden",
+            "generateLinkBtn": "Link erstellen",
+            "copyLinkBtn": "Link kopieren",
+            "clearLinkBtn": "Link löschen",
+            "saveNumberBtn": "Nummer speichern",
+            "loadSelectedCustomerBtn": "Ausgewählten Kunden laden",
+            "readyText": "Bereit.",
+            "qrTitle": "QR-Code Generator 🎬",
+            "qrSub": "Erstellt einen QR-Code aus Nummer und Nachricht. Wird durch Ansehen einer Werbung freigeschaltet.",
+            "generateQrBtn": "QR-Code erstellen",
+            "clearQrBtn": "QR löschen",
+            "numbersTitle": "Nummernliste",
+            "numbersSub": "Ihre gespeicherten Nummern werden hier angezeigt.",
+            "exportCsvBtn": "CSV exportieren 🎬",
+            "clearNumbersBtn": "Nummern löschen",
+            "customersTitle": "Kundenverwaltung",
+            "customersSub": "Kunden hinzufügen, suchen, auswählen und ins Nachrichtenfeld übertragen.",
+            "noteLabel": "Notiz",
+            "searchLabel": "Suche",
+            "custNamePlaceholder": "Vor- und Nachname",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "Z. B.: Bestellt häufig",
+            "customerSearchPlaceholder": "Nach Name oder Telefonnummer suchen...",
+            "saveCustomerBtn": "Kunden speichern",
+            "updateCustomerBtn": "Änderungen speichern",
+            "clearFormBtn": "Formular leeren",
+            "customerReady": "Kundensystem ist bereit.",
+            "feedbackTitle": "Feedback",
+            "feedbackSub": "Speichern Sie Ihre Meinung zur App. Feedback wird auf dem Gerät gespeichert.",
+            "feedbackNameLabel": "Vor- und Nachname",
+            "feedbackContactLabel": "Kontakt",
+            "feedbackMessageLabel": "Feedback-Nachricht",
+            "feedbackNamePlaceholder": "Geben Sie Ihren Namen ein",
+            "feedbackContactPlaceholder": "Telefon oder E-Mail",
+            "feedbackMessagePlaceholder": "Schreiben Sie Ihren Vorschlag, Fehlerbericht oder Ihre Zufriedenheitsnachricht...",
+            "saveFeedbackBtn": "Feedback speichern",
+            "sendFeedbackBtn": "Per E-Mail senden",
+            "clearFeedbackBtn": "Feedback löschen",
+            "feedbackReady": "Feedback-Bereich ist bereit.",
+            "infoPanelTitle": "Info Panel",
+            "toolStatusBadge": "🚀 MEHRKANAL-REICHWEITE",
+            "freeToolsTitle": "Eine Nachricht - Mehr Reichweite",
+            "freeToolsSub": "Beschleunigen Sie die Kundenansprache aus einem Panel.",
+            "toolStatusList": "🚀 Eine Nachricht über mehrere Kanäle senden<br>⚡ Schnellere Rückmeldungen erhalten<br>🛡️ Risiko verpasster Kunden reduzieren<br>📈 Verkaufsumwandlung verbessern",
+            "toolAdNote": "Eine Nachricht → mehr Reichweite → mehr Verkäufe",
+            "guideSummary": "📘 Anleitung",
+            "guideStep1": "Telefonnummer, Benutzername oder Profillink eingeben.",
+            "guideStep2": "Fertige Nachricht wählen oder eigene Nachricht schreiben.",
+            "guideStep3": "Auf Senden tippen.",
+            "guideStep4": "Im kleinen Menü SMS, WhatsApp, Messenger oder Instagram auswählen.",
+            "guideStep5": "Bei Messenger und Instagram wird der Text kopiert; in den geöffneten Bildschirm einfügen und senden.",
+            "totalNumbersLabel": "Gesamtzahl Nummern",
+            "totalCustomersLabel": "Gesamtzahl Kunden",
+            "contactTitle": "Professionelle App- und Softwarelösungen für Unternehmen",
+            "contactSub": "Messaging-Tools, Kundenverwaltung, individuelle mobile Apps und digitale Lösungen für Ihr Unternehmen.",
+            "contactPhone": "Kontakt: 05452618709",
+            "contactEmail": "E-Mail: pekcanmami@gmail.com",
+            "platformDisclaimer": "Diese App ist mit keiner Messaging-Plattform offiziell verbunden.",
+            "footerNote": "Entwickler: Muhammet Pekcan — MIT-Lizenz (Open Source).",
+            "platformModalTitle": "Nachrichtentyp wählen",
+            "platformModalSub": "Wählen Sie den gewünschten Nachrichtenkanal.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      },
+      "fr": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "Système mondial de gestion client",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "Contactez votre client par 4 moyens de communication depuis un seul panneau.",
+            "topSubtitle2": "Préparez votre message une seule fois, appuyez sur Envoyer et contactez votre client par le canal le plus adapté. Moins d’effort, réponse plus rapide.",
+            "tabMessages": "Messages",
+            "tabNumbers": "Numéros",
+            "tabCustomers": "Clients",
+            "tabFeedback": "Avis",
+            "senderTitle": "Lanceur de message",
+            "senderSub": "Écrivez votre message, appuyez sur Envoyer et contactez votre client instantanément par le canal le plus adapté.",
+            "templateSelectLabel": "✔ Modèle de message prêt",
+            "contactTargetLabel": "Téléphone / Nom d’utilisateur / Lien de profil",
+            "contactTargetPlaceholder": "Numéro, @nom d’utilisateur ou lien de profil",
+            "phoneLabel": "Téléphone",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "Nom du client",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "Message",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "Envoyer",
+            "generateLinkBtn": "Créer le lien",
+            "copyLinkBtn": "Copier le lien",
+            "clearLinkBtn": "Effacer le lien",
+            "saveNumberBtn": "Enregistrer le numéro",
+            "loadSelectedCustomerBtn": "Charger le client sélectionné",
+            "readyText": "Prêt.",
+            "qrTitle": "Générateur de code QR 🎬",
+            "qrSub": "Crée un code QR à partir du numéro et du message. Se déverrouille en regardant une publicité.",
+            "generateQrBtn": "Créer le code QR",
+            "clearQrBtn": "Effacer le QR",
+            "numbersTitle": "Liste des numéros",
+            "numbersSub": "Vos numéros enregistrés apparaissent ici.",
+            "exportCsvBtn": "Exporter CSV 🎬",
+            "clearNumbersBtn": "Effacer les numéros",
+            "customersTitle": "Système d’enregistrement client",
+            "customersSub": "Ajoutez, recherchez, sélectionnez des clients et transférez-les vers la zone de message.",
+            "noteLabel": "Note",
+            "searchLabel": "Rechercher",
+            "custNamePlaceholder": "Nom complet",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "Ex : Commande souvent",
+            "customerSearchPlaceholder": "Rechercher par nom ou téléphone...",
+            "saveCustomerBtn": "Enregistrer le client",
+            "updateCustomerBtn": "Enregistrer les modifications",
+            "clearFormBtn": "Effacer le formulaire",
+            "customerReady": "Le système client est prêt.",
+            "feedbackTitle": "Avis",
+            "feedbackSub": "Enregistrez votre avis sur l’application. Les avis sont stockés sur l’appareil.",
+            "feedbackNameLabel": "Nom complet",
+            "feedbackContactLabel": "Contact",
+            "feedbackMessageLabel": "Message d’avis",
+            "feedbackNamePlaceholder": "Entrez votre nom",
+            "feedbackContactPlaceholder": "Téléphone ou e-mail",
+            "feedbackMessagePlaceholder": "Écrivez votre suggestion, signalement de bug ou message de satisfaction...",
+            "saveFeedbackBtn": "Enregistrer l’avis",
+            "sendFeedbackBtn": "Envoyer par e-mail",
+            "clearFeedbackBtn": "Effacer les avis",
+            "feedbackReady": "La zone d’avis est prête.",
+            "infoPanelTitle": "Panneau d’information",
+            "toolStatusBadge": "🚀 PORTÉE MULTICANAL",
+            "freeToolsTitle": "Un message - Portée multiple",
+            "freeToolsSub": "Accélérez la prise de contact client depuis un seul panneau.",
+            "toolStatusList": "🚀 Envoyer un message via plusieurs canaux<br>⚡ Obtenir des réponses plus rapides<br>🛡️ Réduire le risque de perdre un client<br>📈 Améliorer la conversion commerciale",
+            "toolAdNote": "Un message → plus de portée → plus de ventes",
+            "guideSummary": "📘 Guide d’utilisation",
+            "guideStep1": "Entrez un numéro, un nom d’utilisateur ou un lien de profil.",
+            "guideStep2": "Choisissez un message prêt ou écrivez le vôtre.",
+            "guideStep3": "Appuyez sur le bouton Envoyer.",
+            "guideStep4": "Dans le petit menu, choisissez SMS, WhatsApp, Messenger ou Instagram.",
+            "guideStep5": "Pour Messenger et Instagram, le texte est copié ; collez-le dans l’écran ouvert puis envoyez.",
+            "totalNumbersLabel": "Nombre total de numéros",
+            "totalCustomersLabel": "Nombre total de clients",
+            "contactTitle": "Service professionnel d’applications et de logiciels pour les entreprises",
+            "contactSub": "Outils de messagerie, gestion client, applications mobiles personnalisées et solutions numériques adaptées à votre activité.",
+            "contactPhone": "Contact : 05452618709",
+            "contactEmail": "E-mail : pekcanmami@gmail.com",
+            "platformDisclaimer": "Cette application n’est officiellement affiliée à aucune plateforme de messagerie.",
+            "footerNote": "Développeur : Muhammet Pekcan — Licence MIT (open source).",
+            "platformModalTitle": "Choisir le type de message",
+            "platformModalSub": "Sélectionnez le canal de message à utiliser.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      },
+      "es": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "Sistema global de gestión de clientes",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "Llega a tu cliente por 4 vías de comunicación desde un solo panel.",
+            "topSubtitle2": "Prepara tu mensaje una vez, pulsa Enviar y llega a tu cliente por el canal más adecuado. Menos esfuerzo, respuesta más rápida.",
+            "tabMessages": "Mensajes",
+            "tabNumbers": "Números",
+            "tabCustomers": "Clientes",
+            "tabFeedback": "Opiniones",
+            "senderTitle": "Lanzador de mensajes",
+            "senderSub": "Escribe tu mensaje, pulsa Enviar y llega al cliente al instante por el canal más adecuado.",
+            "templateSelectLabel": "✔ Plantilla de mensaje listo",
+            "contactTargetLabel": "Teléfono / Usuario / Enlace de perfil",
+            "contactTargetPlaceholder": "Número, @usuario o enlace de perfil",
+            "phoneLabel": "Teléfono",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "Nombre del cliente",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "Mensaje",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "Enviar",
+            "generateLinkBtn": "Crear enlace",
+            "copyLinkBtn": "Copiar enlace",
+            "clearLinkBtn": "Borrar enlace",
+            "saveNumberBtn": "Guardar número",
+            "loadSelectedCustomerBtn": "Cargar cliente seleccionado",
+            "readyText": "Listo.",
+            "qrTitle": "Generador de código QR 🎬",
+            "qrSub": "Crea un código QR a partir del número y el mensaje. Se desbloquea viendo un anuncio.",
+            "generateQrBtn": "Crear código QR",
+            "clearQrBtn": "Borrar QR",
+            "numbersTitle": "Lista de números",
+            "numbersSub": "Tus números guardados aparecen aquí.",
+            "exportCsvBtn": "Exportar CSV 🎬",
+            "clearNumbersBtn": "Borrar números",
+            "customersTitle": "Sistema de registro de clientes",
+            "customersSub": "Agrega, busca, selecciona clientes y llévalos al cuadro de mensaje.",
+            "noteLabel": "Nota",
+            "searchLabel": "Buscar",
+            "custNamePlaceholder": "Nombre completo",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "Ej.: Hace pedidos con frecuencia",
+            "customerSearchPlaceholder": "Buscar por nombre o teléfono...",
+            "saveCustomerBtn": "Guardar cliente",
+            "updateCustomerBtn": "Guardar cambios",
+            "clearFormBtn": "Limpiar formulario",
+            "customerReady": "El sistema de clientes está listo.",
+            "feedbackTitle": "Opiniones",
+            "feedbackSub": "Guarda tus comentarios sobre la aplicación. Las opiniones se almacenan en el dispositivo.",
+            "feedbackNameLabel": "Nombre completo",
+            "feedbackContactLabel": "Contacto",
+            "feedbackMessageLabel": "Mensaje de opinión",
+            "feedbackNamePlaceholder": "Escribe tu nombre",
+            "feedbackContactPlaceholder": "Teléfono o correo electrónico",
+            "feedbackMessagePlaceholder": "Escribe tu sugerencia, reporte de error o mensaje de satisfacción...",
+            "saveFeedbackBtn": "Guardar opinión",
+            "sendFeedbackBtn": "Enviar por correo",
+            "clearFeedbackBtn": "Borrar opiniones",
+            "feedbackReady": "La sección de opiniones está lista.",
+            "infoPanelTitle": "Panel de información",
+            "toolStatusBadge": "🚀 ALCANCE MULTICANAL",
+            "freeToolsTitle": "Un mensaje - Alcance múltiple",
+            "freeToolsSub": "Acelera el contacto con clientes desde un solo panel.",
+            "toolStatusList": "🚀 Enviar un mensaje por varios canales<br>⚡ Obtener respuestas más rápidas<br>🛡️ Reducir el riesgo de perder clientes<br>📈 Mejorar la conversión de ventas",
+            "toolAdNote": "Un mensaje → más alcance → más ventas",
+            "guideSummary": "📘 Guía de uso",
+            "guideStep1": "Introduce un número, usuario o enlace de perfil.",
+            "guideStep2": "Elige un mensaje listo o escribe el tuyo.",
+            "guideStep3": "Pulsa el botón Enviar.",
+            "guideStep4": "En el menú pequeño, elige SMS, WhatsApp, Messenger o Instagram.",
+            "guideStep5": "En Messenger e Instagram el texto se copia; pégalo en la pantalla abierta y envíalo.",
+            "totalNumbersLabel": "Total de números",
+            "totalCustomersLabel": "Total de clientes",
+            "contactTitle": "Servicio profesional de aplicaciones y software para empresas",
+            "contactSub": "Herramientas de mensajería, gestión de clientes, aplicaciones móviles personalizadas y soluciones digitales adaptadas a tu negocio.",
+            "contactPhone": "Contacto: 05452618709",
+            "contactEmail": "Correo electrónico: pekcanmami@gmail.com",
+            "platformDisclaimer": "Esta aplicación no está afiliada oficialmente con ninguna plataforma de mensajería.",
+            "footerNote": "Desarrollador: Muhammet Pekcan — Licencia MIT (código abierto).",
+            "platformModalTitle": "Elegir tipo de mensaje",
+            "platformModalSub": "Selecciona el canal de mensaje que quieres usar.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      },
+      "it": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "Sistema globale di gestione clienti",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "Raggiungi il cliente con 4 vie di comunicazione da un unico pannello.",
+            "topSubtitle2": "Prepara il messaggio una volta, premi Invia e raggiungi il cliente dal canale più adatto. Meno fatica, risposta più veloce.",
+            "tabMessages": "Messaggi",
+            "tabNumbers": "Numeri",
+            "tabCustomers": "Clienti",
+            "tabFeedback": "Feedback",
+            "senderTitle": "Avvio messaggio",
+            "senderSub": "Scrivi il messaggio, premi Invia e raggiungi subito il cliente dal canale più adatto.",
+            "templateSelectLabel": "✔ Modello messaggio pronto",
+            "contactTargetLabel": "Telefono / Nome utente / Link profilo",
+            "contactTargetPlaceholder": "Numero, @nome utente o link profilo",
+            "phoneLabel": "Telefono",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "Nome cliente",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "Messaggio",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "Invia",
+            "generateLinkBtn": "Crea link",
+            "copyLinkBtn": "Copia link",
+            "clearLinkBtn": "Cancella link",
+            "saveNumberBtn": "Salva numero",
+            "loadSelectedCustomerBtn": "Carica cliente selezionato",
+            "readyText": "Pronto.",
+            "qrTitle": "Generatore QR 🎬",
+            "qrSub": "Crea un codice QR dal numero e dal messaggio. Si sblocca guardando una pubblicità.",
+            "generateQrBtn": "Crea QR",
+            "clearQrBtn": "Cancella QR",
+            "numbersTitle": "Elenco numeri",
+            "numbersSub": "I numeri salvati appariranno qui.",
+            "exportCsvBtn": "Esporta CSV 🎬",
+            "clearNumbersBtn": "Cancella numeri",
+            "customersTitle": "Sistema clienti",
+            "customersSub": "Aggiungi, cerca, seleziona clienti e spostali nel box messaggi.",
+            "noteLabel": "Nota",
+            "searchLabel": "Cerca",
+            "custNamePlaceholder": "Nome completo",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "Es.: Ordina spesso",
+            "customerSearchPlaceholder": "Cerca nome o telefono...",
+            "saveCustomerBtn": "Salva cliente",
+            "updateCustomerBtn": "Salva modifiche",
+            "clearFormBtn": "Pulisci modulo",
+            "customerReady": "Sistema clienti pronto.",
+            "feedbackTitle": "Feedback",
+            "feedbackSub": "Salva la tua opinione sull’app. I feedback sono salvati sul dispositivo.",
+            "feedbackNameLabel": "Nome completo",
+            "feedbackContactLabel": "Contatto",
+            "feedbackMessageLabel": "Messaggio feedback",
+            "feedbackNamePlaceholder": "Inserisci il tuo nome",
+            "feedbackContactPlaceholder": "Telefono o email",
+            "feedbackMessagePlaceholder": "Scrivi suggerimento, segnalazione errore o messaggio di soddisfazione...",
+            "saveFeedbackBtn": "Salva feedback",
+            "sendFeedbackBtn": "Invia via email",
+            "clearFeedbackBtn": "Cancella feedback",
+            "feedbackReady": "Area feedback pronta.",
+            "infoPanelTitle": "Pannello informazioni",
+            "toolStatusBadge": "🚀 COPERTURA MULTICANALE",
+            "freeToolsTitle": "Un messaggio - Più copertura",
+            "freeToolsSub": "Accelera il contatto con i clienti da un unico pannello.",
+            "toolStatusList": "🚀 Invia un messaggio su più canali<br>⚡ Ottieni risposte più rapide<br>🛡️ Riduci il rischio di perdere clienti<br>📈 Migliora la conversione vendite",
+            "toolAdNote": "Un messaggio → più copertura → più vendite",
+            "guideSummary": "📘 Guida all’uso",
+            "guideStep1": "Inserisci numero, nome utente o link profilo.",
+            "guideStep2": "Scegli un messaggio pronto o scrivi il tuo.",
+            "guideStep3": "Tocca il pulsante Invia.",
+            "guideStep4": "Nel piccolo menu scegli SMS, WhatsApp, Messenger o Instagram.",
+            "guideStep5": "Per Messenger e Instagram il testo viene copiato; incollalo nella schermata aperta e invia.",
+            "totalNumbersLabel": "Totale numeri",
+            "totalCustomersLabel": "Totale clienti",
+            "contactTitle": "Servizi professionali app e software per aziende",
+            "contactSub": "Strumenti di messaggistica, gestione clienti, app mobili personalizzate e soluzioni digitali per la tua attività.",
+            "contactPhone": "Contatto: 05452618709",
+            "contactEmail": "Email: pekcanmami@gmail.com",
+            "platformDisclaimer": "Questa app non è ufficialmente affiliata ad alcuna piattaforma di messaggistica.",
+            "footerNote": "Sviluppatore: Muhammet Pekcan — Licenza MIT (open source).",
+            "platformModalTitle": "Scegli tipo di messaggio",
+            "platformModalSub": "Seleziona il canale di messaggio da usare.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      },
+      "zh": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "全球客户管理系统",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "从一个面板通过 4 种沟通方式联系客户。",
+            "topSubtitle2": "只需准备一次消息，点击发送，就能通过最合适的渠道联系客户。更少操作，更快回复。",
+            "tabMessages": "消息",
+            "tabNumbers": "号码",
+            "tabCustomers": "客户",
+            "tabFeedback": "反馈",
+            "senderTitle": "消息启动器",
+            "senderSub": "写好消息，点击发送，通过最合适的渠道立即联系客户。",
+            "templateSelectLabel": "✔ 现成消息模板",
+            "contactTargetLabel": "电话 / 用户名 / 个人资料链接",
+            "contactTargetPlaceholder": "号码、@用户名或个人资料链接",
+            "phoneLabel": "电话",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "客户姓名",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "消息",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "发送",
+            "generateLinkBtn": "创建链接",
+            "copyLinkBtn": "复制链接",
+            "clearLinkBtn": "清除链接",
+            "saveNumberBtn": "保存号码",
+            "loadSelectedCustomerBtn": "载入所选客户",
+            "readyText": "准备就绪。",
+            "qrTitle": "QR 码生成器 🔒",
+            "qrSub": "根据号码和消息创建 QR 码。观看广告后解锁。",
+            "generateQrBtn": "生成 QR 码",
+            "clearQrBtn": "清除 QR",
+            "numbersTitle": "号码列表",
+            "numbersSub": "已保存的号码会显示在这里。",
+            "exportCsvBtn": "导出 CSV 🎬",
+            "clearNumbersBtn": "清除号码",
+            "customersTitle": "客户记录系统",
+            "customersSub": "添加、搜索、选择客户并移动到消息框。",
+            "noteLabel": "备注",
+            "searchLabel": "搜索",
+            "custNamePlaceholder": "全名",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "例如：经常下单",
+            "customerSearchPlaceholder": "搜索姓名或电话...",
+            "saveCustomerBtn": "保存客户",
+            "updateCustomerBtn": "保存更改",
+            "clearFormBtn": "清空表单",
+            "customerReady": "客户系统已准备好。",
+            "feedbackTitle": "反馈",
+            "feedbackSub": "保存你对应用的意见。反馈会存储在设备上。",
+            "feedbackNameLabel": "全名",
+            "feedbackContactLabel": "联系方式",
+            "feedbackMessageLabel": "反馈消息",
+            "feedbackNamePlaceholder": "输入你的姓名",
+            "feedbackContactPlaceholder": "电话或邮箱",
+            "feedbackMessagePlaceholder": "写下建议、错误报告或满意评价...",
+            "saveFeedbackBtn": "保存反馈",
+            "sendFeedbackBtn": "通过邮件发送",
+            "clearFeedbackBtn": "清除反馈",
+            "feedbackReady": "反馈区域已准备好。",
+            "infoPanelTitle": "信息面板",
+            "toolStatusBadge": "🚀 多渠道触达",
+            "freeToolsTitle": "一条消息 - 多重触达",
+            "freeToolsSub": "从一个面板加快客户联系流程。",
+            "toolStatusList": "🚀 通过多个渠道发送一条消息<br>⚡ 获得更快回复<br>🛡️ 降低客户流失风险<br>📈 提升销售转化",
+            "toolAdNote": "一条消息 → 更多触达 → 更多销售",
+            "guideSummary": "📘 使用指南",
+            "guideStep1": "输入电话号码、用户名或个人资料链接。",
+            "guideStep2": "选择现成消息或自己编写。",
+            "guideStep3": "点击发送按钮。",
+            "guideStep4": "在小菜单中选择 SMS、WhatsApp、Messenger 或 Instagram。",
+            "guideStep5": "Messenger 和 Instagram 会复制消息文本；粘贴到打开的页面后发送。",
+            "totalNumbersLabel": "号码总数",
+            "totalCustomersLabel": "客户总数",
+            "contactTitle": "面向企业的专业应用和软件服务",
+            "contactSub": "消息工具、客户管理、定制移动应用和适合业务的数字解决方案。",
+            "contactPhone": "联系：05452618709",
+            "contactEmail": "邮箱：pekcanmami@gmail.com",
+            "platformDisclaimer": "此应用未与任何消息平台建立官方关联。",
+            "footerNote": "开发者：Muhammet Pekcan — MIT 许可证（开源）",
+            "platformModalTitle": "选择消息类型",
+            "platformModalSub": "选择要使用的消息渠道。",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      },
+      "ko": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "글로벌 고객 관리 시스템",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "하나의 패널에서 4가지 연락 경로로 고객에게 도달하세요.",
+            "topSubtitle2": "메시지를 한 번 준비하고 보내기를 누르세요. 가장 알맞은 채널로 고객에게 빠르게 도달합니다. 적은 노력, 빠른 응답.",
+            "tabMessages": "메시지",
+            "tabNumbers": "번호",
+            "tabCustomers": "고객",
+            "tabFeedback": "피드백",
+            "senderTitle": "메시지 시작",
+            "senderSub": "메시지를 작성하고 보내기를 눌러 가장 알맞은 채널로 고객에게 즉시 도달하세요.",
+            "templateSelectLabel": "✔ 준비된 메시지 템플릿",
+            "contactTargetLabel": "전화 / 사용자 이름 / 프로필 링크",
+            "contactTargetPlaceholder": "번호, @사용자 이름 또는 프로필 링크",
+            "phoneLabel": "전화",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "고객 이름",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "메시지",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "보내기",
+            "generateLinkBtn": "링크 만들기",
+            "copyLinkBtn": "링크 복사",
+            "clearLinkBtn": "링크 지우기",
+            "saveNumberBtn": "번호 저장",
+            "loadSelectedCustomerBtn": "선택한 고객 불러오기",
+            "readyText": "준비됨.",
+            "qrTitle": "QR 코드 생성기 🎬",
+            "qrSub": "번호와 메시지로 QR 코드를 만듭니다. 광고를 시청하면 열립니다.",
+            "generateQrBtn": "QR 코드 생성",
+            "clearQrBtn": "QR 지우기",
+            "numbersTitle": "번호 목록",
+            "numbersSub": "저장한 번호가 여기에 표시됩니다.",
+            "exportCsvBtn": "CSV 내보내기 🎬",
+            "clearNumbersBtn": "번호 지우기",
+            "customersTitle": "고객 기록 시스템",
+            "customersSub": "고객을 추가, 검색, 선택하고 메시지 상자로 이동하세요.",
+            "noteLabel": "메모",
+            "searchLabel": "검색",
+            "custNamePlaceholder": "전체 이름",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "예: 자주 주문함",
+            "customerSearchPlaceholder": "이름 또는 전화 검색...",
+            "saveCustomerBtn": "고객 저장",
+            "updateCustomerBtn": "변경 저장",
+            "clearFormBtn": "폼 지우기",
+            "customerReady": "고객 시스템이 준비되었습니다.",
+            "feedbackTitle": "피드백",
+            "feedbackSub": "앱에 대한 의견을 저장하세요. 피드백은 기기에 저장됩니다.",
+            "feedbackNameLabel": "전체 이름",
+            "feedbackContactLabel": "연락처",
+            "feedbackMessageLabel": "피드백 메시지",
+            "feedbackNamePlaceholder": "이름 입력",
+            "feedbackContactPlaceholder": "전화 또는 이메일",
+            "feedbackMessagePlaceholder": "제안, 오류 보고 또는 만족 메시지를 작성하세요...",
+            "saveFeedbackBtn": "피드백 저장",
+            "sendFeedbackBtn": "이메일로 보내기",
+            "clearFeedbackBtn": "피드백 지우기",
+            "feedbackReady": "피드백 영역이 준비되었습니다.",
+            "infoPanelTitle": "정보 패널",
+            "toolStatusBadge": "🚀 다중 채널 도달",
+            "freeToolsTitle": "하나의 메시지 - 다중 도달",
+            "freeToolsSub": "하나의 패널에서 고객 연락을 더 빠르게 진행하세요.",
+            "toolStatusList": "🚀 하나의 메시지를 여러 채널로 보내기<br>⚡ 더 빠른 응답 받기<br>🛡️ 고객을 놓칠 위험 줄이기<br>📈 판매 전환 향상",
+            "toolAdNote": "하나의 메시지 → 더 많은 도달 → 더 많은 판매",
+            "guideSummary": "📘 사용 가이드",
+            "guideStep1": "전화번호, 사용자 이름 또는 프로필 링크를 입력하세요.",
+            "guideStep2": "준비된 메시지를 선택하거나 직접 작성하세요.",
+            "guideStep3": "보내기 버튼을 누르세요.",
+            "guideStep4": "작은 메뉴에서 SMS, WhatsApp, Messenger 또는 Instagram을 선택하세요.",
+            "guideStep5": "Messenger와 Instagram에서는 메시지가 복사됩니다. 열린 화면에 붙여넣고 보내세요.",
+            "totalNumbersLabel": "총 번호",
+            "totalCustomersLabel": "총 고객",
+            "contactTitle": "비즈니스를 위한 전문 앱 및 소프트웨어 서비스",
+            "contactSub": "메시징 도구, 고객 관리, 맞춤형 모바일 앱 및 비즈니스용 디지털 솔루션.",
+            "contactPhone": "연락처: 05452618709",
+            "contactEmail": "이메일: pekcanmami@gmail.com",
+            "platformDisclaimer": "이 앱은 어떤 메시징 플랫폼과도 공식 제휴되어 있지 않습니다.",
+            "footerNote": "개발자: Muhammet Pekcan — MIT 라이선스 (오픈 소스)",
+            "platformModalTitle": "메시지 유형 선택",
+            "platformModalSub": "사용할 메시지 채널을 선택하세요.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      },
+      "ar": {
+            "appName": "DirectChat Global",
+            "splashSubtitle": "نظام عالمي لإدارة العملاء",
+            "topTitle": "DirectChat Global",
+            "topSubtitle": "تواصل مع عميلك عبر 4 طرق اتصال من لوحة واحدة.",
+            "topSubtitle2": "جهّز رسالتك مرة واحدة، اضغط إرسال، وتواصل مع عميلك عبر القناة الأنسب. جهد أقل ورد أسرع.",
+            "tabMessages": "الرسائل",
+            "tabNumbers": "الأرقام",
+            "tabCustomers": "العملاء",
+            "tabFeedback": "الملاحظات",
+            "senderTitle": "بدء الرسالة",
+            "senderSub": "اكتب رسالتك واضغط إرسال وتواصل مع عميلك فوراً عبر القناة الأنسب.",
+            "templateSelectLabel": "✔ قالب رسالة جاهز",
+            "contactTargetLabel": "هاتف / اسم مستخدم / رابط ملف شخصي",
+            "contactTargetPlaceholder": "رقم، @اسم مستخدم أو رابط ملف شخصي",
+            "phoneLabel": "هاتف",
+            "phonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "customerNameLabel": "اسم العميل",
+            "customerNamePlaceholder": "Example: John Smith",
+            "messageLabel": "رسالة",
+            "messagePlaceholder": "Type your message...",
+            "sendBtn": "إرسال",
+            "generateLinkBtn": "إنشاء رابط",
+            "copyLinkBtn": "نسخ الرابط",
+            "clearLinkBtn": "مسح الرابط",
+            "saveNumberBtn": "حفظ الرقم",
+            "loadSelectedCustomerBtn": "جلب العميل المحدد",
+            "readyText": "جاهز.",
+            "qrTitle": "منشئ رمز QR 🔒",
+            "qrSub": "ينشئ رمز QR من الرقم والرسالة.",
+            "generateQrBtn": "إنشاء QR",
+            "clearQrBtn": "مسح QR",
+            "numbersTitle": "قائمة الأرقام",
+            "numbersSub": "تظهر الأرقام المحفوظة هنا.",
+            "exportCsvBtn": "تصدير CSV 🎬",
+            "clearNumbersBtn": "مسح الأرقام",
+            "customersTitle": "نظام سجلات العملاء",
+            "customersSub": "أضف وابحث واختر العملاء وانقلهم إلى مربع الرسالة.",
+            "noteLabel": "ملاحظة",
+            "searchLabel": "بحث",
+            "custNamePlaceholder": "الاسم الكامل",
+            "custPhonePlaceholder": "0555 xxx xx xx or 90555xxxxxxx",
+            "custNotePlaceholder": "مثال: يطلب كثيراً",
+            "customerSearchPlaceholder": "ابحث بالاسم أو الهاتف...",
+            "saveCustomerBtn": "حفظ العميل",
+            "updateCustomerBtn": "حفظ التعديل",
+            "clearFormBtn": "مسح النموذج",
+            "customerReady": "نظام العملاء جاهز.",
+            "feedbackTitle": "ملاحظات",
+            "feedbackSub": "احفظ رأيك حول التطبيق. يتم تخزين الملاحظات على الجهاز.",
+            "feedbackNameLabel": "الاسم الكامل",
+            "feedbackContactLabel": "التواصل",
+            "feedbackMessageLabel": "رسالة الملاحظة",
+            "feedbackNamePlaceholder": "اكتب اسمك",
+            "feedbackContactPlaceholder": "هاتف أو بريد إلكتروني",
+            "feedbackMessagePlaceholder": "اكتب اقتراحك أو بلاغ خطأ أو رسالة رضا...",
+            "saveFeedbackBtn": "حفظ الملاحظة",
+            "sendFeedbackBtn": "إرسال بالبريد",
+            "clearFeedbackBtn": "مسح الملاحظات",
+            "feedbackReady": "منطقة الملاحظات جاهزة.",
+            "infoPanelTitle": "لوحة المعلومات",
+            "toolStatusBadge": "🚀 وصول متعدد القنوات",
+            "freeToolsTitle": "رسالة واحدة - وصول متعدد",
+            "freeToolsSub": "سرّع التواصل مع العملاء من لوحة واحدة.",
+            "toolStatusList": "🚀 إرسال رسالة واحدة عبر عدة قنوات<br>⚡ الحصول على رد أسرع<br>🛡️ تقليل خطر فقدان العميل<br>📈 تحسين تحويل المبيعات",
+            "toolAdNote": "رسالة واحدة → وصول أكثر → مبيعات أكثر",
+            "guideSummary": "📘 دليل الاستخدام",
+            "guideStep1": "اكتب رقم الهاتف أو اسم المستخدم أو رابط الملف الشخصي.",
+            "guideStep2": "اختر رسالة جاهزة أو اكتب رسالتك.",
+            "guideStep3": "اضغط زر الإرسال.",
+            "guideStep4": "اختر SMS أو WhatsApp أو Messenger أو Instagram من القائمة الصغيرة.",
+            "guideStep5": "في Messenger و Instagram يتم نسخ النص الجاهز؛ الصقه في الشاشة المفتوحة ثم أرسله.",
+            "totalNumbersLabel": "إجمالي الأرقام",
+            "totalCustomersLabel": "إجمالي العملاء",
+            "contactTitle": "خدمات تطبيقات وبرمجيات احترافية للشركات",
+            "contactSub": "أدوات رسائل، إدارة عملاء، تطبيقات موبايل مخصصة وحلول رقمية مناسبة لعملك.",
+            "contactPhone": "التواصل: 05452618709",
+            "contactEmail": "البريد: pekcanmami@gmail.com",
+            "platformDisclaimer": "هذا التطبيق غير مرتبط رسمياً بأي منصة مراسلة.",
+            "footerNote": "المطور: Muhammet Pekcan — رخصة MIT (مفتوح المصدر)",
+            "platformModalTitle": "اختر نوع الرسالة",
+            "platformModalSub": "اختر قناة الرسائل التي تريد استخدامها.",
+            "platformSms": "SMS",
+            "platformWhatsapp": "WhatsApp",
+            "platformMessenger": "Messenger",
+            "platformInstagram": "Instagram",
+            "missingTarget": "Enter a phone number, username or profile link first.",
+            "invalidTargetForPlatform": "The input is not suitable for the selected message type. Use SMS/WhatsApp for numbers, Messenger/Instagram for usernames or links.",
+            "socialMessageCopied": "Ready message copied. Paste it into the opened message screen and send.",
+            "socialOpening": "Opening message screen..."
+      }
+};
+
+    Object.keys(FINAL_TRANSLATIONS_FIX).forEach(function (lang) {
+      translations[lang] = Object.assign(translations[lang] || {}, FINAL_TRANSLATIONS_FIX[lang]);
+    });
+
+const templateUiText = {
+      tr: { label: "✔ Hazır Mesaj Şablonu", placeholder: "Hazır mesaj seç..." },
+      en: { label: "✔ Ready Message Template", placeholder: "Select a ready message..." },
+      de: { label: "✔ Fertige Nachrichtenvorlage", placeholder: "Fertige Nachricht wählen..." },
+      fr: { label: "✔ Modèle de message prêt", placeholder: "Choisir un message prêt..." },
+      es: { label: "✔ Plantilla de mensaje lista", placeholder: "Selecciona un mensaje..." },
+      it: { label: "✔ Modello di messaggio pronto", placeholder: "Seleziona un messaggio..." },
+      zh: { label: "✔ 现成消息模板", placeholder: "选择现成消息..." },
+      ko: { label: "✔ 준비된 메시지 템플릿", placeholder: "준비된 메시지를 선택하세요..." },
+      ar: { label: "✔ قالب رسالة جاهز", placeholder: "اختر رسالة جاهزة..." }
+    };
+
+    const readyMessageTemplates = {
+      tr: {
+        welcome: {
+          title: "Karşılama",
+          text: "Merhaba {name}, hoş geldiniz. Size nasıl yardımcı olabilirim?"
+        },
+        payment: {
+  title: "Ödeme Hatırlatma",
+  text: "Merhaba {name}, ödemeniz hakkında sizi bilgilendirmek istiyoruz. Uygun olduğunuzda bize dönüş yapabilirsiniz."
+},
+
+thankyou: {
+  title: "Teşekkür",
+  text: "Merhaba {name}, bizi tercih ettiğiniz için teşekkür ederiz. Sizinle çalışmaktan memnuniyet duyarız."
+},
+
+approval: {
+  title: "Onay Mesajı",
+  text: "Merhaba {name}, talebiniz tarafımıza ulaştı. En kısa sürede işleme alınacaktır."
+},
+
+delivery: {
+  title: "Teslimat Bilgisi",
+  text: "Merhaba {name}, siparişiniz hazırlanmıştır. Teslimat süreci başladığında size tekrar bilgi verilecektir."
+},
+
+discount: {
+  title: "İndirim Duyurusu",
+  text: "Merhaba {name}, size özel indirim fırsatımız başladı. Detaylı bilgi için bize yazabilirsiniz."
+},
+
+appointment: {
+  title: "Randevu Hatırlatma",
+  text: "Merhaba {name}, planlanan randevunuzu hatırlatmak isteriz. Saat veya detay için bize ulaşabilirsiniz."
+},
+
+returnInfo: {
+  title: "Geri Dönüş Mesajı",
+  text: "Merhaba {name}, mesajınızı aldık. En kısa sürede size dönüş sağlayacağız."
+},
+
+stockInfo: {
+  title: "Stok Bilgisi",
+  text: "Merhaba {name}, sorduğunuz ürün şu anda stok durumuna göre kontrol ediliyor. Kısa süre içinde sizi bilgilendireceğiz."
+},
+
+support: {
+  title: "Destek Mesajı",
+  text: "Merhaba {name}, yaşadığınız sorunla ilgileniyoruz. Çözüm için en kısa sürede size yardımcı olacağız."
+},
+        followup: {
+  title: "Takip Mesajı",
+  text: "Merhaba {name}, daha önce görüştüğümüz konu hakkında tekrar bilgi almak isterseniz bize yazabilirsiniz."
+},
+        order: {
+          title: "Sipariş Takibi",
+          text: "Merhaba {name}, siparişiniz alınmıştır. Hazır olduğunda size bilgi vereceğiz."
+        },
+        campaign: {
+          title: "Kampanya",
+          text: "Merhaba {name}, size özel yeni kampanyamız başladı. Detaylar için bize yazabilirsiniz."
+        },
+        reminder: {
+          title: "Hatırlatma",
+          text: "Merhaba {name}, sizi tekrar bilgilendirmek istedik. Uygun olduğunuzda dönüş yapabilirsiniz."
+        }
+      },
+      en: {
+        welcome: {
+          title: "Welcome",
+          text: "Hello {name}, welcome. How can I help you?"
+        },
+        order: {
+          title: "Order Update",
+          text: "Hello {name}, your order has been received. We will inform you when it is ready."
+        },
+        payment: {
+  title: "Payment Reminder",
+  text: "Hello {name}, we would like to remind you about your payment. Please contact us when you are available."
+},
+
+thankyou: {
+  title: "Thank You",
+  text: "Hello {name}, thank you for choosing us. We are happy to work with you."
+},
+
+approval: {
+  title: "Approval Message",
+  text: "Hello {name}, your request has been received and will be processed shortly."
+},
+
+delivery: {
+  title: "Delivery Info",
+  text: "Hello {name}, your order has been prepared. We will notify you once delivery starts."
+},
+
+discount: {
+  title: "Discount Offer",
+  text: "Hello {name}, a special discount is now available for you. Contact us for more details."
+},
+
+appointment: {
+  title: "Appointment Reminder",
+  text: "Hello {name}, this is a reminder for your scheduled appointment. Please contact us if needed."
+},
+
+returnInfo: {
+  title: "Response Message",
+  text: "Hello {name}, we have received your message and will get back to you as soon as possible."
+},
+
+stockInfo: {
+  title: "Stock Information",
+  text: "Hello {name}, the product you asked about is currently being checked. We will inform you shortly."
+},
+
+support: {
+  title: "Support Message",
+  text: "Hello {name}, we are reviewing your issue and will assist you as soon as possible."
+},
+
+followup: {
+  title: "Follow-up",
+  text: "Hello {name}, we are following up on our previous conversation. Feel free to contact us anytime."
+},
+        campaign: {
+          title: "Campaign",
+          text: "Hello {name}, our new special campaign for you has started. You can message us for details."
+        },
+        reminder: {
+          title: "Reminder",
+          text: "Hello {name}, we wanted to remind you. You can reply whenever you are available."
+        }
+      },
+      de: {
+        welcome: {
+          title: "Begrüßung",
+          text: "Hallo {name}, willkommen. Wie kann ich Ihnen helfen?"
+        },
+        order: {
+          title: "Bestellstatus",
+          text: "Hallo {name}, Ihre Bestellung wurde aufgenommen. Wir informieren Sie, sobald sie fertig ist."
+        },
+        campaign: {
+          title: "Kampagne",
+          text: "Hallo {name}, unsere neue Sonderaktion für Sie hat begonnen. Für Details können Sie uns schreiben."
+        },
+        reminder: {
+          title: "Erinnerung",
+          text: "Hallo {name}, wir wollten Sie noch einmal informieren. Sie können antworten, sobald es Ihnen passt."
+        }
+      },
+      fr: {
+        welcome: {
+          title: "Accueil",
+          text: "Bonjour {name}, bienvenue. Comment puis-je vous aider ?"
+        },
+        order: {
+          title: "Suivi de commande",
+          text: "Bonjour {name}, votre commande a bien été reçue. Nous vous informerons dès qu’elle sera prête."
+        },
+        campaign: {
+          title: "Campagne",
+          text: "Bonjour {name}, notre nouvelle offre spéciale pour vous a commencé. Vous pouvez nous écrire pour les détails."
+        },
+        reminder: {
+          title: "Rappel",
+          text: "Bonjour {name}, nous voulions vous le rappeler. Vous pouvez répondre quand vous êtes disponible."
+        }
+      },
+      es: {
+        welcome: {
+          title: "Bienvenida",
+          text: "Hola {name}, bienvenido. ¿Cómo puedo ayudarte?"
+        },
+        order: {
+          title: "Seguimiento del pedido",
+          text: "Hola {name}, tu pedido ha sido recibido. Te informaremos cuando esté listo."
+        },
+        campaign: {
+          title: "Campaña",
+          text: "Hola {name}, nuestra nueva campaña especial para ti ha comenzado. Puedes escribirnos para más detalles."
+        },
+        reminder: {
+          title: "Recordatorio",
+          text: "Hola {name}, queríamos recordártelo. Puedes responder cuando estés disponible."
+        }
+      },
+      it: {
+        welcome: {
+          title: "Benvenuto",
+          text: "Ciao {name}, benvenuto. Come posso aiutarti?"
+        },
+        order: {
+          title: "Aggiornamento ordine",
+          text: "Ciao {name}, il tuo ordine è stato ricevuto. Ti informeremo quando sarà pronto."
+        },
+        campaign: {
+          title: "Campagna",
+          text: "Ciao {name}, è iniziata la nostra nuova promozione speciale per te. Puoi scriverci per i dettagli."
+        },
+        reminder: {
+          title: "Promemoria",
+          text: "Ciao {name}, volevamo ricordartelo di nuovo. Puoi rispondere quando sei disponibile."
+        }
+      },
+      zh: {
+        welcome: {
+          title: "欢迎",
+          text: "你好，{name}，欢迎光临。我可以如何帮助你？"
+        },
+        order: {
+          title: "订单跟进",
+          text: "你好，{name}，您的订单已收到。准备好后我们会通知您。"
+        },
+        campaign: {
+          title: "活动",
+          text: "你好，{name}，为您准备的新活动已经开始。详情欢迎随时联系我们。"
+        },
+        reminder: {
+          title: "提醒",
+          text: "你好，{name}，再次提醒您一下。您方便时可以回复我们。"
+        }
+      },
+      ko: {
+        welcome: {
+          title: "환영",
+          text: "안녕하세요 {name}님, 환영합니다. 어떻게 도와드릴까요?"
+        },
+        order: {
+          title: "주문 안내",
+          text: "안녕하세요 {name}님, 주문이 접수되었습니다. 준비되면 안내드리겠습니다."
+        },
+        campaign: {
+          title: "프로모션",
+          text: "안녕하세요 {name}님, 고객님을 위한 새로운 프로모션이 시작되었습니다. 자세한 내용은 문의해 주세요."
+        },
+        reminder: {
+          title: "알림",
+          text: "안녕하세요 {name}님, 다시 한번 안내드립니다. 편하실 때 답장 부탁드립니다."
+        }
+      },
+      ar: {
+        welcome: {
+          title: "ترحيب",
+          text: "مرحبًا {name}، أهلاً بك. كيف يمكنني مساعدتك؟"
+        },
+        order: {
+          title: "متابعة الطلب",
+          text: "مرحبًا {name}، تم استلام طلبك. سنبلغك عندما يصبح جاهزًا."
+        },
+        campaign: {
+          title: "حملة",
+          text: "مرحبًا {name}، بدأت حملتنا الجديدة الخاصة بك. يمكنك مراسلتنا لمعرفة التفاصيل."
+        },
+        reminder: {
+          title: "تذكير",
+          text: "مرحبًا {name}، أردنا تذكيرك مرة أخرى. يمكنك الرد عندما تكون متاحًا."
+        }
+      }
+    };
+    const extraReadyMessageTemplates = {
+      de: {
+        payment: { title: "Zahlungserinnerung", text: "Hallo {name}, wir möchten Sie an Ihre Zahlung erinnern. Bitte melden Sie sich, sobald es Ihnen passt." },
+        thankyou: { title: "Dankeschön", text: "Hallo {name}, vielen Dank, dass Sie sich für uns entschieden haben. Wir freuen uns auf die Zusammenarbeit mit Ihnen." },
+        approval: { title: "Bestätigungsnachricht", text: "Hallo {name}, Ihre Anfrage ist bei uns eingegangen und wird in Kürze bearbeitet." },
+        delivery: { title: "Lieferinformation", text: "Hallo {name}, Ihre Bestellung wurde vorbereitet. Sobald die Lieferung startet, informieren wir Sie erneut." },
+        discount: { title: "Rabattangebot", text: "Hallo {name}, Ihr exklusiver Rabatt ist gestartet. Für Details können Sie uns gerne schreiben." },
+        appointment: { title: "Terminerinnerung", text: "Hallo {name}, wir möchten Sie an Ihren geplanten Termin erinnern. Für Uhrzeit oder Details können Sie uns kontaktieren." },
+        returnInfo: { title: "Rückmeldung", text: "Hallo {name}, wir haben Ihre Nachricht erhalten. Wir melden uns so schnell wie möglich bei Ihnen." },
+        stockInfo: { title: "Lagerinformation", text: "Hallo {name}, das von Ihnen angefragte Produkt wird gerade auf Lagerbestand geprüft. Wir informieren Sie in Kürze." },
+        support: { title: "Support-Nachricht", text: "Hallo {name}, wir prüfen Ihr Anliegen und helfen Ihnen so schnell wie möglich weiter." },
+        followup: { title: "Nachfassnachricht", text: "Hallo {name}, falls Sie weitere Informationen zu unserem letzten Gespräch wünschen, können Sie uns jederzeit schreiben." }
+      },
+      fr: {
+        payment: { title: "Rappel de paiement", text: "Bonjour {name}, nous souhaitons vous rappeler votre paiement. Vous pouvez nous répondre dès que vous êtes disponible." },
+        thankyou: { title: "Merci", text: "Bonjour {name}, merci de nous avoir choisis. Nous sommes ravis de travailler avec vous." },
+        approval: { title: "Message de confirmation", text: "Bonjour {name}, votre demande a bien été reçue. Elle sera traitée dans les plus brefs délais." },
+        delivery: { title: "Information de livraison", text: "Bonjour {name}, votre commande est prête. Nous vous informerons à nouveau lorsque la livraison commencera." },
+        discount: { title: "Offre de réduction", text: "Bonjour {name}, une offre spéciale vous est réservée. Vous pouvez nous écrire pour plus de détails." },
+        appointment: { title: "Rappel de rendez-vous", text: "Bonjour {name}, nous souhaitons vous rappeler votre rendez-vous prévu. Vous pouvez nous contacter pour l’heure ou les détails." },
+        returnInfo: { title: "Message de retour", text: "Bonjour {name}, nous avons bien reçu votre message. Nous reviendrons vers vous très bientôt." },
+        stockInfo: { title: "Information de stock", text: "Bonjour {name}, le produit demandé est en cours de vérification de stock. Nous vous informerons très prochainement." },
+        support: { title: "Message d’assistance", text: "Bonjour {name}, nous examinons votre problème et nous vous aiderons dans les plus brefs délais." },
+        followup: { title: "Suivi", text: "Bonjour {name}, si vous souhaitez plus d’informations concernant notre précédent échange, vous pouvez nous écrire à tout moment." }
+      },
+      es: {
+        payment: { title: "Recordatorio de pago", text: "Hola {name}, queremos recordarte tu pago. Puedes escribirnos cuando estés disponible." },
+        thankyou: { title: "Gracias", text: "Hola {name}, gracias por elegirnos. Nos alegra trabajar contigo." },
+        approval: { title: "Mensaje de confirmación", text: "Hola {name}, tu solicitud ha sido recibida y será procesada en breve." },
+        delivery: { title: "Información de entrega", text: "Hola {name}, tu pedido está preparado. Te informaremos cuando comience la entrega." },
+        discount: { title: "Oferta de descuento", text: "Hola {name}, ya comenzó una oferta especial para ti. Escríbenos para más detalles." },
+        appointment: { title: "Recordatorio de cita", text: "Hola {name}, queremos recordarte tu cita programada. Puedes contactarnos para la hora o los detalles." },
+        returnInfo: { title: "Mensaje de respuesta", text: "Hola {name}, hemos recibido tu mensaje. Te responderemos lo antes posible." },
+        stockInfo: { title: "Información de stock", text: "Hola {name}, el producto que consultaste está siendo revisado en stock. Te informaremos en breve." },
+        support: { title: "Mensaje de soporte", text: "Hola {name}, estamos revisando tu problema y te ayudaremos lo antes posible." },
+        followup: { title: "Seguimiento", text: "Hola {name}, si deseas más información sobre nuestra conversación anterior, puedes escribirnos cuando quieras." }
+      },
+      it: {
+        payment: { title: "Promemoria di pagamento", text: "Ciao {name}, desideriamo ricordarti il pagamento. Puoi contattarci quando sei disponibile." },
+        thankyou: { title: "Grazie", text: "Ciao {name}, grazie per averci scelto. Siamo felici di lavorare con te." },
+        approval: { title: "Messaggio di conferma", text: "Ciao {name}, la tua richiesta è stata ricevuta e verrà elaborata al più presto." },
+        delivery: { title: "Informazioni di consegna", text: "Ciao {name}, il tuo ordine è pronto. Ti informeremo quando inizierà la consegna." },
+        discount: { title: "Offerta sconto", text: "Ciao {name}, è iniziata un’offerta speciale per te. Scrivici per maggiori dettagli." },
+        appointment: { title: "Promemoria appuntamento", text: "Ciao {name}, vogliamo ricordarti il tuo appuntamento programmato. Puoi contattarci per l’orario o i dettagli." },
+        returnInfo: { title: "Messaggio di risposta", text: "Ciao {name}, abbiamo ricevuto il tuo messaggio. Ti risponderemo il prima possibile." },
+        stockInfo: { title: "Informazioni sullo stock", text: "Ciao {name}, il prodotto richiesto è in fase di verifica disponibilità. Ti informeremo a breve." },
+        support: { title: "Messaggio di supporto", text: "Ciao {name}, stiamo controllando il tuo problema e ti aiuteremo il prima possibile." },
+        followup: { title: "Follow-up", text: "Ciao {name}, se desideri ulteriori informazioni sulla nostra precedente conversazione, puoi scriverci in qualsiasi momento." }
+      },
+      zh: {
+        payment: { title: "付款提醒", text: "你好，{name}，这里提醒您有关付款事项。您方便时可以联系我们。" },
+        thankyou: { title: "感谢", text: "你好，{name}，感谢您选择我们。很高兴为您服务。" },
+        approval: { title: "确认消息", text: "你好，{name}，您的请求已收到，我们会尽快处理。" },
+        delivery: { title: "配送信息", text: "你好，{name}，您的订单已准备完成。开始配送后我们会再次通知您。" },
+        discount: { title: "优惠通知", text: "你好，{name}，专属优惠活动已经开始。如需详情欢迎联系我们。" },
+        appointment: { title: "预约提醒", text: "你好，{name}，这里提醒您已安排的预约。如需时间或详情请联系我们。" },
+        returnInfo: { title: "回复消息", text: "你好，{name}，我们已收到您的消息，会尽快回复您。" },
+        stockInfo: { title: "库存信息", text: "你好，{name}，您咨询的产品正在确认库存情况，我们会很快通知您。" },
+        support: { title: "支持消息", text: "你好，{name}，我们正在查看您遇到的问题，并会尽快协助您。" },
+        followup: { title: "跟进消息", text: "你好，{name}，如果您还想了解我们上次沟通的内容，欢迎随时联系我们。" }
+      },
+      ko: {
+        payment: { title: "결제 안내", text: "안녕하세요 {name}님, 결제 관련 안내를 드립니다. 편하실 때 연락 부탁드립니다." },
+        thankyou: { title: "감사합니다", text: "안녕하세요 {name}님, 저희를 선택해 주셔서 감사합니다. 함께하게 되어 기쁩니다." },
+        approval: { title: "확인 메시지", text: "안녕하세요 {name}님, 요청이 정상적으로 접수되었으며 곧 처리될 예정입니다." },
+        delivery: { title: "배송 안내", text: "안녕하세요 {name}님, 주문이 준비되었습니다. 배송이 시작되면 다시 안내드리겠습니다." },
+        discount: { title: "할인 안내", text: "안녕하세요 {name}님, 고객님을 위한 특별 할인 혜택이 시작되었습니다. 자세한 내용은 문의해 주세요." },
+        appointment: { title: "예약 알림", text: "안녕하세요 {name}님, 예정된 예약 일정을 다시 안내드립니다. 시간이나 자세한 내용은 문의해 주세요." },
+        returnInfo: { title: "회신 메시지", text: "안녕하세요 {name}님, 메시지를 확인했습니다. 최대한 빠르게 답변드리겠습니다." },
+        stockInfo: { title: "재고 안내", text: "안녕하세요 {name}님, 문의하신 상품의 재고를 확인 중입니다. 곧 안내드리겠습니다." },
+        support: { title: "지원 메시지", text: "안녕하세요 {name}님, 겪고 계신 문제를 확인 중이며 최대한 빠르게 도와드리겠습니다." },
+        followup: { title: "후속 안내", text: "안녕하세요 {name}님, 이전에 나눈 대화와 관련해 추가로 궁금하신 점이 있으면 언제든 연락 주세요." }
+      },
+      ar: {
+        payment: { title: "تذكير بالدفع", text: "مرحبًا {name}، نود تذكيرك بخصوص الدفع. يمكنك التواصل معنا عندما يناسبك ذلك." },
+        thankyou: { title: "شكرًا لك", text: "مرحبًا {name}، شكرًا لاختيارك لنا. يسعدنا التعامل معك." },
+        approval: { title: "رسالة تأكيد", text: "مرحبًا {name}، تم استلام طلبك وسيتم البدء في معالجته قريبًا." },
+        delivery: { title: "معلومات التسليم", text: "مرحبًا {name}، تم تجهيز طلبك. سنقوم بإبلاغك عند بدء عملية التسليم." },
+        discount: { title: "عرض خصم", text: "مرحبًا {name}، بدأ عرض خصم خاص بك. يمكنك مراسلتنا لمعرفة التفاصيل." },
+        appointment: { title: "تذكير بالموعد", text: "مرحبًا {name}، نود تذكيرك بموعدك المحدد. يمكنك التواصل معنا لمعرفة الوقت أو التفاصيل." },
+        returnInfo: { title: "رسالة رد", text: "مرحبًا {name}، لقد استلمنا رسالتك وسنرد عليك في أقرب وقت ممكن." },
+        stockInfo: { title: "معلومات المخزون", text: "مرحبًا {name}، يتم الآن التحقق من توفر المنتج الذي سألت عنه. سنبلغك قريبًا." },
+        support: { title: "رسالة دعم", text: "مرحبًا {name}، نحن نراجع المشكلة التي تواجهها وسنساعدك في أقرب وقت ممكن." },
+        followup: { title: "رسالة متابعة", text: "مرحبًا {name}، إذا كنت ترغب في معرفة المزيد حول حديثنا السابق، يمكنك مراسلتنا في أي وقت." }
+      }
+    };
+
+    ["de", "fr", "es", "it", "zh", "ko", "ar"].forEach(lang => {
+      readyMessageTemplates[lang] = {
+        ...readyMessageTemplates.en,
+        ...(extraReadyMessageTemplates[lang] || {}),
+        ...(readyMessageTemplates[lang] || {})
+      };
+    });
+
+    function getReadyTemplatePack() {
+      return readyMessageTemplates[currentLanguage] || readyMessageTemplates.tr;
+    }
+
+    function getTemplateUiPack() {
+      return templateUiText[currentLanguage] || templateUiText.tr;
+    }
+
+    function isArabicLanguage() {
+      return currentLanguage === "ar";
+    }
+
+    function t(key, vars = {}) {
+      const fallbackPack = translations.tr || {};
+      const activePack = translations[currentLanguage] || fallbackPack;
+      let value = activePack[key];
+
+      if (value === undefined) value = fallbackPack[key];
+      if (value === undefined || value === null) return String(key);
+
+      value = String(value);
+
+      return value.replace(/\{(\w+)\}/g, function (_, name) {
+        return vars[name] !== undefined ? String(vars[name]) : "{" + name + "}";
+      });
+    }
+
+    function translateStaticTexts() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (!key) return;
+        if (!el.dataset.originalText) el.dataset.originalText = el.innerHTML || el.textContent || "";
+        let value = t(key);
+        if (value === key && el.dataset.originalText) value = el.dataset.originalText;
+        if (value.includes("<br>")) {
+          el.innerHTML = value;
+        } else {
+          el.textContent = value;
+        }
+      });
+
+      document.querySelectorAll("[data-placeholder-key]").forEach(el => {
+        const key = el.getAttribute("data-placeholder-key");
+        if (key) {
+          if (!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder || "";
+          const value = t(key);
+          el.placeholder = value === key ? el.dataset.originalPlaceholder : value;
+        }
+      });
+
+      const languageSelect = document.getElementById("languageSelect");
+      if (languageSelect) languageSelect.value = currentLanguage;
+
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = isArabicLanguage() ? "rtl" : "ltr";
+      document.body.style.textAlign = isArabicLanguage() ? "right" : "";
+
+
+      const linkOutput = document.getElementById("linkOutput");
+      if (linkOutput && !linkOutput.dataset.manual) linkOutput.textContent = t("readyText");
+
+      const customerStatus = document.getElementById("customerStatus");
+      if (customerStatus && !customerStatus.dataset.manual) customerStatus.textContent = t("customerReady");
+
+      const feedbackStatus = document.getElementById("feedbackStatus");
+      if (feedbackStatus && !feedbackStatus.dataset.manual) feedbackStatus.textContent = t("feedbackReady");
+    }
+
+    function setLanguage(lang) {
+      currentLanguage = translations[lang] ? lang : "tr";
+      localStorage.setItem("wsp_lang", currentLanguage);
+      syncBuiltInTemplates();
+      translateStaticTexts();
+      renderTemplateSelect();
+      renderNumbers();
+      renderCustomers();
+      renderTemplates();
+      renderFeedbacks();
+      updateStats();
+      updateLangFlag(currentLanguage);
+    }
+
+    function changeLanguage(lang) {
+  setLanguage(lang);
+  updateLangFlag(lang);
+}
+
+    function openTab(id, btn) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function clickTabById(id) {
+      const target = document.getElementById(id);
+      const targetBtn = [...document.querySelectorAll(".tab-btn")].find(btn => (btn.getAttribute("onclick") || "").includes("'" + id + "'"));
+
+      if (target && targetBtn) {
+        document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+        target.classList.add("active");
+        targetBtn.classList.add("active");
+      }
+    }
+
+    function sanitizePhone(phone) {
+      return String(phone || "").replace(/\D/g, "");
+    }
+
+    function formatPhone(phone) {
+      phone = sanitizePhone(phone);
+
+      if (!phone) return "";
+
+      if (phone.startsWith("0") && phone.length === 11) {
+        phone = "90" + phone.substring(1);
+      } else if (phone.length === 10) {
+        phone = "90" + phone;
+      }
+
+      return phone;
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.dataset.manual = "true";
+        el.textContent = text;
+      }
+    }
+
+    function clearManualText(id, key) {
+      const el = document.getElementById(id);
+      if (el) {
+        delete el.dataset.manual;
+        el.textContent = t(key);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeJs(str) {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/\n/g, "\\n")
+        .replace(/\r/g, "");
+    }
+
+    function getOrCreateDeviceId() {
+      let deviceId = localStorage.getItem("wtp_device_id");
+      if (!deviceId) {
+        deviceId = "wtp-" + Math.random().toString(36).slice(2, 10) + "-" + Date.now().toString(36);
+        localStorage.setItem("wtp_device_id", deviceId);
+      }
+      return deviceId;
+    }
+
+    function openPlatformChooser() {
+      const rawContact = document.getElementById("phone").value.trim();
+      if (!rawContact) {
+        setText("linkOutput", t("missingTarget"));
+        return;
+      }
+
+      const modal = document.getElementById("platformChooserModal");
+      if (modal) modal.classList.add("show");
+    }
+
+    function closePlatformChooser() {
+      const modal = document.getElementById("platformChooserModal");
+      if (modal) modal.classList.remove("show");
+    }
+
+    function closePlatformChooserOnBg(event) {
+      if (event && event.target && event.target.id === "platformChooserModal") closePlatformChooser();
+    }
+
+    function normalizeSocialTarget(value, platform) {
+      let raw = String(value || "").trim();
+      if (!raw) return "";
+      raw = raw.replace(/^@+/, "").trim();
+
+      try {
+        if (/^https?:\/\//i.test(raw)) {
+          const url = new URL(raw);
+          const parts = url.pathname.split("/").filter(Boolean);
+
+          if (platform === "instagram") {
+            if (url.hostname.includes("instagram.com") && parts[0]) return parts[0];
+            if (url.hostname.includes("ig.me") && parts[1]) return parts[1];
+          }
+
+          if (platform === "messenger") {
+            if (url.hostname.includes("m.me") && parts[0]) return parts[0];
+            if ((url.hostname.includes("facebook.com") || url.hostname.includes("messenger.com")) && parts[0]) {
+              if (parts[0] === "t" && parts[1]) return parts[1];
+              return parts[0];
+            }
+          }
+
+          return raw;
+        }
+      } catch (e) {}
+
+      return raw
+        .replace(/^instagram\.com\//i, "")
+        .replace(/^www\.instagram\.com\//i, "")
+        .replace(/^m\.me\//i, "")
+        .replace(/^facebook\.com\//i, "")
+        .replace(/^www\.facebook\.com\//i, "")
+        .replace(/^messenger\.com\/t\//i, "")
+        .replace(/^www\.messenger\.com\/t\//i, "")
+        .split(/[/?#]/)[0]
+        .trim();
+    }
+
+    function buildMessageLink(platform) {
+      const phoneEl = document.getElementById("phone");
+      const messageEl = document.getElementById("message");
+      const rawContact = phoneEl ? phoneEl.value.trim() : "";
+      const message = messageEl ? messageEl.value.trim() : "";
+
+      if (!platform) {
+        if (rawContact.includes("m.me") || rawContact.includes("facebook") || rawContact.includes("messenger.com")) {
+          platform = "messenger";
+        } else if (rawContact.includes("instagram") || rawContact.includes("ig.me") || rawContact.startsWith("@")) {
+          platform = "instagram";
+        } else {
+          platform = "whatsapp";
+        }
+      }
+
+      if (platform === "sms") {
+        const phone = formatPhone(rawContact);
+        if (!phone) return "";
+        return "sms:" + phone + "?body=" + encodeURIComponent(message);
+      }
+
+      if (platform === "whatsapp") {
+        const phone = formatPhone(rawContact);
+        if (!phone) return "";
+        return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+      }
+
+      if (platform === "messenger") {
+        const target = normalizeSocialTarget(rawContact, "messenger");
+        if (!target) return "";
+        if (/^https?:\/\//i.test(target)) return target;
+        return "https://m.me/" + encodeURIComponent(target);
+      }
+
+      if (platform === "instagram") {
+        const target = normalizeSocialTarget(rawContact, "instagram");
+        if (!target) return "";
+        if (/^https?:\/\//i.test(target)) return target;
+        return "https://ig.me/m/" + encodeURIComponent(target);
+      }
+
+      return "";
+    }
+
+    function copyPreparedMessageForSocial() {
+      const msg = document.getElementById("message") ? document.getElementById("message").value.trim() : "";
+      if (!msg) return false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(msg).catch(() => fallbackCopyText(msg));
+      } else {
+        fallbackCopyText(msg);
+      }
+
+      return true;
+    }
+
+    function openExternalLink(url) {
+      try {
+        if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) {
+          window.location.href = url;
+          return;
+        }
+
+        const newWindow = window.open(url, "_blank", "noopener,noreferrer");
+        if (!newWindow || newWindow.closed || typeof newWindow.closed === "undefined") {
+          window.location.href = url;
+        }
+      } catch (e) {
+        window.location.href = url;
+      }
+    }
+
+    function generateLink() {
+      const rawContact = document.getElementById("phone").value.trim();
+      let platform = "whatsapp";
+
+      if (rawContact.includes("m.me") || rawContact.includes("facebook") || rawContact.includes("messenger.com")) {
+        platform = "messenger";
+      } else if (rawContact.includes("instagram") || rawContact.includes("ig.me") || rawContact.startsWith("@")) {
+        platform = "instagram";
+      }
+
+      const link = buildMessageLink(platform);
+
+      if (!link) {
+        setText("linkOutput", t("enterNumberFirst"));
+        return;
+      }
+
+      generatedMessageLink = link;
+      const linkBox = document.getElementById("linkOutput");
+      if (linkBox) {
+        linkBox.dataset.manual = "true";
+        linkBox.innerHTML =
+          escapeHtml(t("generatedLinkTitle")) + '<br><a class="status-link" href="' + generatedMessageLink + '" target="_blank" rel="noopener noreferrer">' + generatedMessageLink + '</a>';
+      }
+    }
+
+    function clearLinkArea() {
+      generatedMessageLink = "";
+      clearManualText("linkOutput", "readyText");
+    }
+
+    function fallbackCopyText(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.left = "-9999px";
+      temp.style.top = "-9999px";
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+
+      try {
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+        return ok;
+      } catch (e) {
+        document.body.removeChild(temp);
+        return false;
+      }
+    }
+
+    function copyLink() {
+      if (!generatedMessageLink) {
+        const rawContact = document.getElementById("phone").value.trim();
+        let autoPlatform = "whatsapp";
+        if (rawContact.includes("m.me") || rawContact.includes("facebook") || rawContact.includes("messenger.com")) autoPlatform = "messenger";
+        else if (rawContact.includes("instagram") || rawContact.includes("ig.me") || rawContact.startsWith("@")) autoPlatform = "instagram";
+        const autoLink = buildMessageLink(autoPlatform);
+        if (!autoLink) {
+          setText("linkOutput", t("createLinkOrPhone"));
+          return;
+        }
+        generatedMessageLink = autoLink;
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(generatedMessageLink).then(() => {
+          setText("linkOutput", t("linkCopied"));
+        }).catch(() => {
+          const ok = fallbackCopyText(generatedMessageLink);
+          setText("linkOutput", ok ? t("linkCopied") : t("copyFailed"));
+        });
+      } else {
+        const ok = fallbackCopyText(generatedMessageLink);
+        setText("linkOutput", ok ? t("linkCopied") : t("copyFailed"));
+      }
+    }
+
+    function openMessageApp(platform) {
+      closePlatformChooser();
+
+      const link = buildMessageLink(platform);
+
+      if (!link) {
+        setText("linkOutput", t("invalidTargetForPlatform"));
+        return;
+      }
+
+      generatedMessageLink = link;
+
+      if (platform === "messenger" || platform === "instagram") {
+        const copied = copyPreparedMessageForSocial();
+        openExternalLink(link);
+        setText("linkOutput", copied ? t("socialMessageCopied") : t("socialOpening"));
+        return;
+      }
+
+      openExternalLink(link);
+      setText("linkOutput", t("messageAppOpening"));
+    }
+
+    function saveNumber() {
+      const phone = formatPhone(document.getElementById("phone").value.trim());
+      const customerName = document.getElementById("customerName").value.trim();
+
+      if (!phone) {
+        setText("linkOutput", t("saveNumberNeed"));
+        return;
+      }
+
+      numbers.unshift({
+        id: Date.now().toString(),
+        phone,
+        name: customerName || t("unnamed"),
+        createdAt: new Date().toLocaleString("tr-TR")
+      });
+
+      localStorage.setItem("wtp_numbers", JSON.stringify(numbers));
+      renderNumbers();
+      updateStats();
+      setText("linkOutput", t("numberSaved"));
+    }
+
+    function renderNumbers() {
+      const box = document.getElementById("numberList");
+
+      if (!numbers.length) {
+        box.innerHTML = '<div class="empty">' + escapeHtml(t("noNumberYet")) + '</div>';
+        return;
+      }
+
+      box.innerHTML = numbers.map(item => `
+        <div class="card">
+          <div><strong>${escapeHtml(item.name)}</strong></div>
+          <div class="muted">${escapeHtml(item.phone)}</div>
+          <div class="small">${escapeHtml(item.createdAt)}</div>
+          <div class="row" style="margin-top:8px;">
+            <button class="primary" onclick="useNumber('${item.phone}','${escapeJs(item.name)}')">${escapeHtml(t("useBtn"))}</button>
+            <button class="danger" onclick="deleteNumber('${item.id}')">${escapeHtml(t("deleteBtn"))}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function useNumber(phone, name) {
+      document.getElementById("phone").value = phone;
+      document.getElementById("customerName").value = name;
+      clickTabById("mesajlar");
+      setText("linkOutput", t("numberMoved"));
+    }
+
+    function deleteNumber(id) {
+      numbers = numbers.filter(item => item.id !== id);
+      localStorage.setItem("wtp_numbers", JSON.stringify(numbers));
+      renderNumbers();
+      updateStats();
+    }
+
+    function clearNumbers() {
+      if (!confirm(t("clearNumbersConfirm"))) return;
+      numbers = [];
+      localStorage.setItem("wtp_numbers", JSON.stringify(numbers));
+      renderNumbers();
+      updateStats();
+    }
+
+    function saveCustomer() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = formatPhone(document.getElementById("custPhone").value.trim());
+      const note = document.getElementById("custNote").value.trim();
+
+      if (!name || !phone) {
+        setText("customerStatus", t("needNamePhone"));
+        return;
+      }
+
+      customers.unshift({
+        id: Date.now().toString(),
+        name,
+        phone,
+        note,
+        createdAt: new Date().toLocaleString("tr-TR")
+      });
+
+      localStorage.setItem("wtp_customers", JSON.stringify(customers));
+      resetCustomerForm();
+      renderCustomers();
+      updateStats();
+      setText("customerStatus", t("customerSaved"));
+    }
+
+    function renderCustomers() {
+      const q = document.getElementById("customerSearch").value.trim().toLowerCase();
+      const box = document.getElementById("customerList");
+
+      const filtered = customers.filter(item =>
+        item.name.toLowerCase().includes(q) || item.phone.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty">' + escapeHtml(t("noCustomerFound")) + '</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div><strong>${escapeHtml(item.name)}</strong></div>
+          <div class="muted">${escapeHtml(item.phone)}</div>
+          <div class="small">${escapeHtml(item.note || t("noNote"))}</div>
+          <div class="small">${escapeHtml(item.createdAt)}</div>
+          <div class="row" style="margin-top:8px;">
+            <button class="primary" onclick="fillCustomerForm('${item.id}')">${escapeHtml(t("editBtn"))}</button>
+            <button class="secondary" onclick="selectCustomer('${item.id}')">${escapeHtml(t("selectBtn"))}</button>
+            <button class="warn" onclick="sendCustomerToMessage('${item.id}')">${escapeHtml(t("toMessageBoxBtn"))}</button>
+            <button class="danger" onclick="deleteCustomer('${item.id}')">${escapeHtml(t("deleteBtn"))}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function fillCustomerForm(id) {
+      const customer = customers.find(item => item.id === id);
+      if (!customer) return;
+
+      editingCustomerId = id;
+      document.getElementById("custName").value = customer.name;
+      document.getElementById("custPhone").value = customer.phone;
+      document.getElementById("custNote").value = customer.note || "";
+      setText("customerStatus", t("editModeOpen"));
+    }
+
+    function updateCustomer() {
+      if (!editingCustomerId) {
+        setText("customerStatus", t("chooseCustomerFirst"));
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = formatPhone(document.getElementById("custPhone").value.trim());
+      const note = document.getElementById("custNote").value.trim();
+
+      if (!name || !phone) {
+        setText("customerStatus", t("needNamePhone"));
+        return;
+      }
+
+      customers = customers.map(item => {
+        if (item.id === editingCustomerId) {
+          return { ...item, name, phone, note };
+        }
+        return item;
+      });
+
+      localStorage.setItem("wtp_customers", JSON.stringify(customers));
+      renderCustomers();
+      resetCustomerForm();
+      updateStats();
+      setText("customerStatus", t("customerUpdated"));
+    }
+
+    function exportCustomersCSV(skipAd) {
+      skipAd = true;
+
+      if (!customers.length) {
+        alert(t("noCustomersToExport"));
+        return;
+      }
+
+      let csv = "Ad,Telefon,Not,Tarih\n";
+      customers.forEach(item => {
+        csv += `"${(item.name || "").replace(/"/g, '""')}","${(item.phone || "").replace(/"/g, '""')}","${(item.note || "").replace(/"/g, '""')}","${(item.createdAt || "").replace(/"/g, '""')}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = t("customersCsvFileName");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetCustomerForm() {
+      editingCustomerId = "";
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("custNote").value = "";
+    }
+
+    function deleteCustomer(id) {
+      customers = customers.filter(item => item.id !== id);
+
+      if (selectedCustomerId === id) {
+        selectedCustomerId = "";
+        localStorage.removeItem("wtp_selectedCustomerId");
+      }
+
+      if (editingCustomerId === id) {
+        resetCustomerForm();
+      }
+
+      localStorage.setItem("wtp_customers", JSON.stringify(customers));
+      renderCustomers();
+      updateStats();
+      setText("customerStatus", t("customerDeleted"));
+    }
+
+    function selectCustomer(id) {
+      selectedCustomerId = id;
+      localStorage.setItem("wtp_selectedCustomerId", id);
+      const customer = customers.find(item => item.id === id);
+      setText("customerStatus", customer ? t("customerSelected", { name: customer.name }) : t("customerReady"));
+    }
+
+    function loadSelectedCustomer() {
+      if (!selectedCustomerId) {
+        setText("linkOutput", t("noSelectedCustomer"));
+        return;
+      }
+
+      const customer = customers.find(item => item.id === selectedCustomerId);
+      if (!customer) {
+        setText("linkOutput", t("selectedCustomerNotFound"));
+        return;
+      }
+
+      document.getElementById("phone").value = customer.phone;
+      document.getElementById("customerName").value = customer.name;
+      setText("linkOutput", t("selectedCustomerLoaded"));
+    }
+
+    function sendCustomerToMessage(id) {
+      const customer = customers.find(item => item.id === id);
+      if (!customer) return;
+
+      document.getElementById("phone").value = customer.phone;
+      document.getElementById("customerName").value = customer.name;
+      selectedCustomerId = id;
+      localStorage.setItem("wtp_selectedCustomerId", id);
+      clickTabById("mesajlar");
+      setText("linkOutput", t("customerMoved"));
+    }
+
+    function renderTemplateSelect() {
+      const select = document.getElementById("templateSelect");
+      const label = document.getElementById("templateLabel");
+      if (!select) return;
+
+      const ui = getTemplateUiPack();
+      const pack = getReadyTemplatePack();
+
+      if (label) label.textContent = ui.label;
+
+      const currentValue = select.value;
+      const options = ['<option value="">' + escapeHtml(ui.placeholder) + '</option>'];
+
+      Object.keys(pack).forEach((key) => {
+        options.push('<option value="' + key + '">' + escapeHtml(pack[key].title) + '</option>');
+      });
+
+      select.innerHTML = options.join("");
+      if (currentValue && pack[currentValue]) {
+        select.value = currentValue;
+      }
+    }
+
+    function applySelectedTemplate() {
+      const select = document.getElementById("templateSelect");
+      const messageBox = document.getElementById("message");
+      if (!select || !messageBox) return;
+
+      const selectedKey = select.value;
+      if (!selectedKey) return;
+
+      const pack = getReadyTemplatePack();
+      const item = pack[selectedKey];
+      if (!item) return;
+
+      const customerName = document.getElementById("customerName").value.trim()
+        || document.getElementById("custName").value.trim()
+        || t("unnamed");
+
+      messageBox.value = item.text.replaceAll("{name}", customerName);
+      lastAppliedTemplateKey = selectedKey;
+      setText("linkOutput", t("templateAppliedText", { title: item.title }));
+    }
+
+    function saveTemplate() {
+      return;
+    }
+
+    function renderTemplates() {
+      return;
+    }
+
+    function useTemplate(id) {
+      return;
+    }
+
+    function deleteTemplate(id) {
+      return;
+    }
+
+    function clearTemplates() {
+      return;
+    }
+
+    function loadDefaultTemplates() {
+      return;
+    }
+
+    function generateQr(skipAd) {
+      skipAd = true;
+
+      const link = buildMessageLink();
+
+      if (!link) {
+        setText("linkOutput", t("qrNeedPhone"));
+        return;
+      }
+
+      generatedMessageLink = link;
+      const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(link);
+
+      document.getElementById("qrArea").innerHTML = `
+        <div>
+          <img src="${qrUrl}" alt="QR Kod" onerror="this.parentNode.innerHTML='<div class=&quot;small&quot;>' + escapeHtml(t('qrFailed')) + '</div>';">
+          <div class="small" style="margin-top:10px;">${escapeHtml(t("qrReady"))}</div>
+        </div>
+      `;
+
+      setText("linkOutput", t("qrCreated"));
+    }
+
+    function clearQr() {
+      document.getElementById("qrArea").innerHTML = "";
+      setText("linkOutput", t("qrCleared"));
+    }
+
+    function exportCSV(skipAd) {
+      skipAd = true;
+
+      if (!numbers.length) {
+        alert(t("noNumbersToExport"));
+        return;
+      }
+
+      let csv = "Ad,Telefon,Tarih\n";
+      numbers.forEach(item => {
+        csv += `"${(item.name || "").replace(/"/g, '""')}","${(item.phone || "").replace(/"/g, '""')}","${(item.createdAt || "").replace(/"/g, '""')}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = t("csvFileName");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function saveFeedback() {
+      const name = document.getElementById("feedbackName").value.trim();
+      const contact = document.getElementById("feedbackContact").value.trim();
+      const message = document.getElementById("feedbackMessage").value.trim();
+
+      if (!message) {
+        setText("feedbackStatus", t("feedbackNeedMessage"));
+        return;
+      }
+
+      feedbacks.unshift({
+        id: Date.now().toString(),
+        name,
+        contact,
+        message,
+        createdAt: new Date().toLocaleString(currentLanguage === "ar" ? "ar-EG" : currentLanguage === "en" ? "en-US" : "tr-TR")
+      });
+
+      localStorage.setItem("wtp_feedbacks", JSON.stringify(feedbacks));
+      document.getElementById("feedbackName").value = "";
+      document.getElementById("feedbackContact").value = "";
+      document.getElementById("feedbackMessage").value = "";
+      renderFeedbacks();
+      setText("feedbackStatus", t("feedbackSaved"));
+    }
+
+    function shareFeedbackByEmail() {
+      const message = document.getElementById("feedbackMessage").value.trim();
+      const name = document.getElementById("feedbackName").value.trim();
+      const contact = document.getElementById("feedbackContact").value.trim();
+      const body = [name, contact, message].filter(Boolean).join("\n");
+      openExternalLink("mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent(t("feedbackMailSubject")) + "&body=" + encodeURIComponent(body));
+      setText("feedbackStatus", t("feedbackSentMail"));
+    }
+
+    function renderFeedbacks() {
+      const box = document.getElementById("feedbackList");
+      if (!box) return;
+
+      if (!feedbacks.length) {
+        box.innerHTML = '<div class="empty">' + escapeHtml(t("feedbackNone")) + '</div>';
+        return;
+      }
+
+      box.innerHTML = feedbacks.map(item => `
+        <div class="card">
+          <div><strong>${escapeHtml(item.name || t("feedbackCardNoName"))}</strong></div>
+          <div class="muted">${escapeHtml(item.contact || t("feedbackContactEmpty"))}</div>
+          <div class="small" style="margin-top:8px;">${escapeHtml(item.message)}</div>
+          <div class="small" style="margin-top:8px;">${escapeHtml(item.createdAt)}</div>
+          <div class="row" style="margin-top:10px;">
+            <button class="danger" onclick="deleteFeedback('${item.id}')">${escapeHtml(t("deleteBtn"))}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function deleteFeedback(id) {
+      feedbacks = feedbacks.filter(item => item.id !== id);
+      localStorage.setItem("wtp_feedbacks", JSON.stringify(feedbacks));
+      renderFeedbacks();
+    }
+
+    function clearFeedbacks() {
+      if (!confirm(t("feedbackClearConfirm"))) return;
+      feedbacks = [];
+      localStorage.setItem("wtp_feedbacks", JSON.stringify(feedbacks));
+      renderFeedbacks();
+      setText("feedbackStatus", t("feedbackCleared"));
+    }
+
+    function updateStats() {
+      document.getElementById("totalNumbers").textContent = numbers.length;
+      document.getElementById("totalCustomers").textContent = customers.length;
+      
+    }
+
+    function hideSplash() {
+      const splash = document.getElementById("splashScreen");
+      if (!splash) return;
+      if (splashHidden) {
+        splash.classList.add("hide");
+        splash.style.display = "none";
+        return;
+      }
+      splashHidden = true;
+      splash.classList.add("hide");
+      setTimeout(function () {
+        splash.style.display = "none";
+      }, 700);
+    }
+
+    const langFlags = {
+      tr: { icon: "flags/tr.png", label: "Türkçe" },
+      en: { icon: "flags/en.png", label: "English" },
+      de: { icon: "flags/de.png", label: "Deutsch" },
+      fr: { icon: "flags/fr.png", label: "Français" },
+      es: { icon: "flags/es.png", label: "Español" },
+      it: { icon: "flags/it.png", label: "Italiano" },
+      zh: { icon: "flags/zh.png", label: "中文" },
+      ko: { icon: "flags/ko.png", label: "한국어" },
+      ar: { icon: "flags/ar.png", label: "العربية" }
+    };
+
+    function updateLangFlag(lang) {
+      const el = document.getElementById("selectedLangFlag");
+      if (!el) return;
+
+      const data = langFlags[lang];
+
+      if (!data) {
+        el.innerHTML = "";
+        return;
+      }
+
+      el.innerHTML = '<img src="' + data.icon + '" alt="' + lang + '" class="lang-flag-img"><span>' + data.label + '</span>';
+    }
+
+    function safeRun(label, fn) {
+      try {
+        return fn();
+      } catch (error) {
+        console.error("[DirectChat]", label, error);
+        return null;
+      }
+    }
+
+    function init() {
+
+      safeRun("getOrCreateDeviceId", function () { getOrCreateDeviceId(); });
+      safeRun("ensureTemplates", function () { ensureTemplates(); });
+      safeRun("renderNumbers", function () { renderNumbers(); });
+      safeRun("renderCustomers", function () { renderCustomers(); });
+      safeRun("renderTemplates", function () { renderTemplates(); });
+      safeRun("renderTemplateSelect", function () { renderTemplateSelect(); });
+      safeRun("renderFeedbacks", function () { renderFeedbacks(); });
+      safeRun("updateStats", function () { updateStats(); });
+      safeRun("setLanguage", function () { setLanguage(currentLanguage); });
+
+    }
+
+    function setAppViewportHeight() {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      const safeVh = Math.max(vh, 320);
+      document.documentElement.style.setProperty("--app-vh", safeVh + "px");
+    }
+
+    function refreshViewportFix() {
+      setAppViewportHeight();
+      if (document.body) {
+        document.body.style.minHeight = "100dvh";
+      }
+
+      const active = document.activeElement;
+      const tag = active && active.tagName ? active.tagName.toLowerCase() : "";
+      if (["input", "textarea", "select"].includes(tag)) {
+        setTimeout(function () {
+          try {
+            active.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+          } catch (e) {}
+        }, 120);
+      }
+    }
+
+    function scrollFocusedFieldIntoView(event) {
+      const target = event && event.target;
+      if (!target) return;
+      const tag = (target.tagName || "").toLowerCase();
+      if (!["input", "textarea", "select"].includes(tag)) return;
+      setTimeout(function () {
+        try {
+          target.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+        } catch (e) {
+          try { target.scrollIntoView(true); } catch (_) {}
+        }
+      }, 180);
+    }
+
+    function bindRuntimeEvents() {
+      safeRun("refreshViewportFix", function () { refreshViewportFix(); });
+
+      window.addEventListener("resize", function () {
+        safeRun("resizeRefresh", function () { refreshViewportFix(); });
+      }, { passive: true });
+
+      window.addEventListener("orientationchange", function () {
+        setTimeout(function () {
+          safeRun("orientationRefresh", function () { refreshViewportFix(); });
+        }, 120);
+      }, { passive: true });
+
+      document.addEventListener("focusin", function (event) {
+        safeRun("focusinScroll", function () { scrollFocusedFieldIntoView(event); });
+      });
+
+      document.addEventListener("focusout", function () {
+        setTimeout(function () {
+          safeRun("focusoutRefresh", function () { refreshViewportFix(); });
+        }, 120);
+      });
+
+      window.addEventListener("online", function () {
+      });
+
+      window.addEventListener("focus", function () {
+      });
+    }
+
+    window.addEventListener("error", function () {
+      setTimeout(hideSplash, 1400);
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      safeRun("bindRuntimeEvents", function () { bindRuntimeEvents(); });
+      safeRun("init", function () { init(); });
+      setTimeout(hideSplash, 1100);
+    });
+
+    window.addEventListener("load", function () {
+      setTimeout(hideSplash, 1500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "appId": "com.mami.directchat",
+  "appName": "DirectChat Global",
+  "webDir": "www",
+  "plugins": {
+    "Keyboard": {
+      "resizeOnFullScreen": true
+    },
+    "StatusBar": {
+      "overlaysWebView": false
+    }
+  }
+}
